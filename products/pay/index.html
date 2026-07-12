@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simpli-FI Pay — payments that arrive ready for the books</title>
+  <meta name="description" content="Pay-by-bank for dues, sponsorships, and donations. Simpli-FI Pay turns every QR into one verified payment object — the purpose, the payee, the accounting code, and the audit trail travel with the money. In development. A Simpli-FI Money venture." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://simpli-fi-money.com/products/pay/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Simpli-FI Pay" />
+  <meta property="og:title" content="Simpli-FI Pay — payments that arrive ready for the books" />
+  <meta property="og:description" content="Pay-by-bank for dues, sponsorships, and donations. Every QR is one verified payment object — purpose, payee, accounting code, and audit trail travel with the money. In development. A Simpli-FI Money venture." />
+  <meta property="og:url" content="https://simpli-fi-money.com/products/pay/" />
+  <meta property="og:image" content="https://simpli-fi-money.com/products/pay/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Simpli-FI Pay — a verified payment object: purpose, payee, accounting code, and audit trail travel with the money." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Simpli-FI Pay — payments that arrive ready for the books" />
+  <meta name="twitter:description" content="Pay-by-bank for dues, sponsorships, and donations. Every QR is one verified payment object. In development." />
+  <meta name="twitter:image" content="https://simpli-fi-money.com/products/pay/og-card.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <style>
+    @font-face{font-family:"Fraunces";src:url("fonts/fraunces-600.woff2") format("woff2");font-weight:600;font-display:swap}
+    @font-face{font-family:"Fraunces";src:url("fonts/fraunces-700.woff2") format("woff2");font-weight:700;font-display:swap}
+    @font-face{font-family:"Fraunces";src:url("fonts/fraunces-900.woff2") format("woff2");font-weight:900;font-display:swap}
+    @font-face{font-family:"Fraunces";src:url("fonts/fraunces-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+    @font-face{font-family:"Manrope";src:url("fonts/manrope-500.woff2") format("woff2");font-weight:500;font-display:swap}
+    @font-face{font-family:"Manrope";src:url("fonts/manrope-700.woff2") format("woff2");font-weight:700;font-display:swap}
+    @font-face{font-family:"Manrope";src:url("fonts/manrope-800.woff2") format("woff2");font-weight:800;font-display:swap}
+    @font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-500.woff2") format("woff2");font-weight:500;font-display:swap}
+    @font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+    :root{
+      --paper:#ffffff; --paper-2:#fafafa; --faint:#f6f6f6; --soft:#eeeeee;
+      --ink:#050505; --ink-2:#1c1c1c; --muted:#545454; --subtle:#767676;
+      --line:#d9d9d9; --line-soft:#ececec;
+      --gold:#b58a3f; --gold-ink:#6e5710; --gold-bg:#f6efe0;
+      --on-ink:#f4f2ee; --on-ink-50:rgba(244,242,238,.56); --on-ink-30:rgba(244,242,238,.34);
+      --hair-ink:rgba(244,242,238,.16);
+      --serif:"Fraunces", Georgia, "Times New Roman", serif;
+      --sans:"Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      --shell:74rem; --gutter:clamp(1.25rem, .8rem + 2.4vw, 2.75rem);
+      --ease:cubic-bezier(.22,1,.36,1);
+      color-scheme:light;
+    }
+    *,*::before,*::after{box-sizing:border-box}*{margin:0}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      background:var(--paper); color:var(--ink);
+      font-family:var(--sans); font-size:1.05rem; line-height:1.6; font-weight:500;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; position:relative;
+    }
+    /* faint ledger grid, fading toward center */
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+      background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+      background-size:44px 44px;opacity:.6;
+      -webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 30%,transparent 82%);
+      mask-image:radial-gradient(120% 90% at 50% 0%,#000 30%,transparent 82%);}
+    img,svg{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    ::selection{background:var(--ink);color:var(--paper)}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+    .shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--gutter);position:relative;z-index:2}
+    .kicker{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-ink)}
+
+    /* header */
+    .hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+    .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.4rem}
+    .brand{display:inline-flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.1rem;letter-spacing:-.01em;color:var(--ink)}
+    .brand__mark{width:34px;height:34px;flex:none;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+    .brand__mark svg{width:34px;height:34px}
+    .brand .tag{color:var(--muted);font-weight:700}
+    .nav{display:flex;align-items:center;gap:clamp(1rem,.4rem + 1.6vw,2.1rem)}
+    .nav__lnk{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--subtle);transition:color .2s var(--ease)}
+    .nav__lnk:hover{color:var(--ink)}
+    .nav__back{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
+    .nav__back:hover{color:var(--gold-ink)}
+    @media(max-width:48rem){.nav__lnk{display:none}}
+
+    /* buttons */
+    .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.5rem;border-radius:.7rem;font-family:var(--sans);font-weight:700;font-size:.96rem;letter-spacing:.01em;cursor:pointer;border:1.5px solid var(--ink);transition:transform .2s var(--ease),background .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
+    .btn--primary{background:var(--ink);color:var(--paper)}
+    .btn--primary:hover{transform:translateY(-2px);box-shadow:5px 5px 0 var(--gold)}
+    .btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+    .btn--ghost:hover{border-color:var(--ink)}
+    .btn__ar{transition:transform .25s var(--ease)}.btn:hover .btn__ar{transform:translateX(3px)}
+    .btn--onink{border-color:var(--on-ink);color:var(--on-ink)}
+    .btn--onink.btn--primary{background:var(--on-ink);color:var(--ink)}
+    .btn--onink.btn--primary:hover{box-shadow:5px 5px 0 var(--gold)}
+
+    /* honest status tag */
+    .devtag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.32rem .6rem}
+    .devtag i{width:5px;height:5px;background:var(--gold);border-radius:1px}
+
+    section{position:relative;z-index:2;padding-block:clamp(4rem,2.4rem + 6vw,8rem)}
+    .sec-head{max-width:56ch;display:grid;gap:1rem;margin-bottom:clamp(2.2rem,1.2rem + 2.6vw,3.6rem)}
+    .sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,1.4rem + 2.6vw,3.3rem);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+    .sec-head h2 em{font-style:italic;font-weight:600;color:var(--gold-ink)}
+    .sec-head p{color:var(--muted);font-size:1.08rem;max-width:60ch;text-wrap:pretty}
+
+    /* hero */
+    .hero{padding-top:clamp(3rem,1.6rem + 5vw,5.5rem)}
+    .hero__grid{display:grid;gap:clamp(2.5rem,1rem + 5vw,4.5rem);align-items:center}
+    .hero__grid>*{min-width:0}
+    @media(min-width:62rem){.hero__grid{grid-template-columns:1.05fr .95fr}}
+    .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.5rem,1.1rem + 5.4vw,5.3rem);line-height:.96;letter-spacing:-.035em;margin-top:1.3rem;text-wrap:pretty;overflow-wrap:break-word}
+    .hero__copy{min-width:0}
+    .hero h1 .u{background-image:linear-gradient(var(--gold),var(--gold));background-repeat:no-repeat;background-position:0 94%;background-size:100% .085em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+    .hero__lede{margin-top:1.5rem;max-width:44ch;font-size:clamp(1.06rem,1rem + .5vw,1.24rem);color:var(--muted);text-wrap:pretty}
+    .hero__cta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.8rem .9rem;align-items:center}
+    .hero__meta{margin-top:1.7rem;display:flex;gap:.8rem 1.2rem;flex-wrap:wrap;align-items:center}
+    .hero__note{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;color:var(--subtle)}
+
+    /* the verified payment object card */
+    .object{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:14px;box-shadow:10px 10px 0 var(--ink);padding:1.2rem;max-width:24rem;margin-inline:auto}
+    .object__scan{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:1.3rem;display:grid;place-items:center;overflow:hidden}
+    .object__scan::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:11px 11px;opacity:.7}
+    .qr{position:relative;width:118px;height:118px}
+    .corner{position:absolute;width:20px;height:20px;border:2.5px solid var(--ink);transition:border-color .5s var(--ease)}
+    .corner.tl{top:-9px;left:-9px;border-right:0;border-bottom:0;border-top-left-radius:5px}
+    .corner.tr{top:-9px;right:-9px;border-left:0;border-bottom:0;border-top-right-radius:5px}
+    .corner.bl{bottom:-9px;left:-9px;border-right:0;border-top:0;border-bottom-left-radius:5px}
+    .corner.br{bottom:-9px;right:-9px;border-left:0;border-top:0;border-bottom-right-radius:5px}
+    .object__rows{margin-top:1rem;display:grid}
+    .orow{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.62rem 0;border-top:1px solid var(--line-soft)}
+    .orow:first-child{border-top:0}
+    .orow .k{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle);flex:none}
+    .orow .v{font-size:.92rem;font-weight:700;text-align:right;color:var(--ink)}
+    .orow .v small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
+    .object__stamp{margin-top:1rem;display:flex;align-items:center;gap:.6rem;background:var(--gold-bg);border:1px solid #e6d6b0;border-radius:9px;padding:.6rem .8rem}
+    .object__stamp .chk{width:22px;height:22px;flex:none}
+    .object__stamp .chk circle{stroke:var(--gold);stroke-width:2;fill:none}
+    .object__stamp .chk path{stroke:var(--gold);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .object__stamp b{font-size:.82rem;color:var(--gold-ink);font-weight:800}
+    .object__stamp span{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink);opacity:.75;margin-left:auto}
+
+    /* idea band */
+    .idea__grid{display:grid;gap:clamp(1.6rem,1rem + 2vw,3rem);align-items:center}
+    @media(min-width:58rem){.idea__grid{grid-template-columns:1.1fr .9fr}}
+    .proofstrip{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+    .proofstrip span{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--ink);background:var(--faint);border:1px solid var(--line);border-radius:999px;padding:.4rem .8rem}
+    .compare{display:grid;gap:.9rem}
+    .compare__row{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+    .compare__row .ic{width:26px;height:26px;flex:none;border-radius:7px;display:grid;place-items:center;margin-top:.1rem}
+    .compare__row .ic svg{width:15px;height:15px}
+    .compare__row.was .ic{background:var(--soft)}.compare__row.was .ic svg{stroke:var(--subtle)}
+    .compare__row.now{border-color:var(--ink)}
+    .compare__row.now .ic{background:var(--ink)}.compare__row.now .ic svg{stroke:var(--paper)}
+    .compare__row h4{font-size:.72rem;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);margin-bottom:.25rem}
+    .compare__row.now h4{color:var(--gold-ink)}
+    .compare__row p{font-size:.98rem;color:var(--ink);font-weight:500}
+
+    /* capability cards */
+    .caps{background:var(--faint);border-block:1px solid var(--line-soft)}
+    .bento{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16.5rem),1fr))}
+    .cap{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:1.5rem 1.4rem 1.6rem;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+    .cap:hover{transform:translateY(-5px);border-color:var(--ink);box-shadow:8px 8px 0 var(--ink)}
+    .cap__ico{width:44px;height:44px;border-radius:11px;background:var(--ink);display:grid;place-items:center;margin-bottom:1rem}
+    .cap__ico svg{width:22px;height:22px;stroke:var(--paper)}
+    .cap h3{font-family:var(--serif);font-size:1.18rem;font-weight:700;letter-spacing:-.01em;margin-bottom:.45rem}
+    .cap p{color:var(--muted);font-size:.95rem;line-height:1.55}
+    .cap__tag{margin-top:1rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle)}
+
+    /* anatomy — the dark signature section */
+    .anat{background:var(--ink);color:var(--on-ink);border-block:1px solid #000}
+    .anat .kicker{color:var(--gold)}
+    .anat .sec-head h2{color:var(--on-ink)}
+    .anat .sec-head h2 em{color:var(--gold)}
+    .anat .sec-head p{color:var(--on-ink-50)}
+    .anat__grid{display:grid;gap:clamp(2rem,1rem + 4vw,4rem);align-items:center}
+    @media(min-width:60rem){.anat__grid{grid-template-columns:.92fr 1.08fr}}
+    /* exploded object stack */
+    .stack{position:relative;height:340px;display:grid;place-items:center}
+    .layer{position:absolute;width:min(78%,17rem);border:1px solid var(--hair-ink);border-radius:12px;background:rgba(244,242,238,.04);backdrop-filter:blur(2px);padding:.7rem .9rem;display:flex;align-items:center;gap:.7rem;
+      transition:transform .7s var(--ease),opacity .7s var(--ease),border-color .5s var(--ease)}
+    .layer .dot{width:9px;height:9px;border-radius:2px;background:var(--on-ink-30);flex:none}
+    .layer .lb{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-ink-50)}
+    .layer .val{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--on-ink)}
+    .layer.is-proof{border-color:var(--gold);background:rgba(181,138,63,.14)}
+    .layer.is-proof .dot{background:var(--gold)}
+    .layer.is-proof .lb{color:var(--gold)}
+    .layer.is-proof .val{color:var(--gold)}
+    /* fanned positions */
+    .stack .layer:nth-child(1){transform:translateY(-108px) scale(.92)}
+    .stack .layer:nth-child(2){transform:translateY(-66px) scale(.94)}
+    .stack .layer:nth-child(3){transform:translateY(-24px) scale(.96)}
+    .stack .layer:nth-child(4){transform:translateY(18px) scale(.98)}
+    .stack .layer:nth-child(5){transform:translateY(60px)}
+    .stack .layer:nth-child(6){transform:translateY(102px) scale(1.02)}
+    html.p-motion .stack .layer{opacity:1}
+    html.p-motion .stack.in .layer{opacity:1}
+    html.p-motion .stack.in .layer:nth-child(1){transform:translateY(-108px) scale(.92);transition-delay:.04s}
+    html.p-motion .stack.in .layer:nth-child(2){transform:translateY(-66px) scale(.94);transition-delay:.11s}
+    html.p-motion .stack.in .layer:nth-child(3){transform:translateY(-24px) scale(.96);transition-delay:.18s}
+    html.p-motion .stack.in .layer:nth-child(4){transform:translateY(18px) scale(.98);transition-delay:.25s}
+    html.p-motion .stack.in .layer:nth-child(5){transform:translateY(60px);transition-delay:.32s}
+    html.p-motion .stack.in .layer:nth-child(6){transform:translateY(102px) scale(1.02);transition-delay:.39s}
+    .anat__list{display:grid;gap:0}
+    .anat__list li{list-style:none;display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:baseline;padding:1rem 0;border-top:1px solid var(--hair-ink)}
+    .anat__list li:first-child{border-top:0}
+    .anat__list b{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+    .anat__list p{color:var(--on-ink-50);font-size:.96rem}
+    .anat__list strong{color:var(--on-ink);font-weight:700}
+
+    /* trust */
+    .tenets{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+    .tenet{border:1px solid var(--line);border-radius:12px;padding:1.4rem;background:var(--paper)}
+    .tenet .n{font-family:var(--mono);color:var(--gold-ink);font-size:.76rem;letter-spacing:.1em}
+    .tenet h4{font-family:var(--serif);font-size:1.1rem;font-weight:700;margin:.6rem 0 .5rem}
+    .tenet p{color:var(--muted);font-size:.93rem;line-height:1.55}
+
+    /* audience */
+    .aud{display:grid;gap:1.4rem}
+    @media(min-width:56rem){.aud{grid-template-columns:.8fr 1.2fr;align-items:center}}
+    .aud__list{display:grid;gap:0}
+    .aud__list li{list-style:none;display:flex;gap:1rem;align-items:baseline;padding:1.05rem 0;border-top:1px solid var(--line);font-size:1.05rem;color:var(--ink);font-weight:500}
+    .aud__list li:last-child{border-bottom:1px solid var(--line)}
+    .aud__list li b{font-family:var(--mono);color:var(--gold-ink);font-size:.8rem;font-weight:500;width:2rem;flex:none}
+
+    /* current state — honest gate */
+    .state__panel{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(1.6rem,1rem + 2vw,2.6rem);max-width:60rem}
+    .state__rows{display:grid;gap:.7rem;margin-top:1.4rem}
+    .state__row{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;font-size:.98rem}
+    .state__row .m{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .5rem;border-radius:6px;background:var(--faint);border:1px solid var(--line);color:var(--muted);white-space:nowrap;margin-top:.1rem}
+    .state__row .m.on{background:var(--gold-bg);border-color:#e6d6b0;color:var(--gold-ink)}
+    .state__row p{color:var(--ink);font-weight:500}
+    .state__row p small{display:block;color:var(--muted);font-weight:500;font-size:.85rem;margin-top:.1rem}
+
+    /* closing */
+    .cta{text-align:center;display:grid;gap:1.3rem;justify-items:center}
+    .cta h2{font-family:var(--serif);font-weight:900;font-size:clamp(2.2rem,1.5rem + 3vw,4rem);line-height:1;letter-spacing:-.03em;max-width:18ch;text-wrap:balance}
+    .cta h2 em{font-style:italic;font-weight:600;color:var(--gold-ink)}
+    .cta p{color:var(--muted);max-width:52ch}
+
+    footer{background:var(--ink);color:var(--on-ink);padding-block:2.8rem;position:relative;z-index:2}
+    .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+    .foot a.home{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-ink-50)}
+    .foot a.home:hover{color:var(--gold)}
+    .foot__note{color:var(--on-ink-30);font-size:.8rem;max-width:62ch;line-height:1.55}
+    .foot__note a{color:var(--on-ink-50);text-decoration:underline;text-underline-offset:2px}
+    .foot__note a:hover{color:var(--gold)}
+
+    /* motion — fail-open */
+    .reveal{opacity:1}
+    html.p-motion .reveal{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    html.p-motion .reveal.in{opacity:1;transform:none}
+    html.p-motion .stagger>*{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    html.p-motion .stagger.in>*{opacity:1;transform:none}
+    html.p-motion .stagger.in>*:nth-child(2){transition-delay:.06s}
+    html.p-motion .stagger.in>*:nth-child(3){transition-delay:.12s}
+    html.p-motion .stagger.in>*:nth-child(4){transition-delay:.18s}
+    html.p-motion .stagger.in>*:nth-child(5){transition-delay:.24s}
+    html.p-motion .stagger.in>*:nth-child(6){transition-delay:.30s}
+    html.p-motion .stagger.in>*:nth-child(7){transition-delay:.36s}
+    html.p-motion .stagger.in>*:nth-child(8){transition-delay:.42s}
+    html.p-motion .object.in .corner{border-color:var(--gold)}
+    @media(prefers-reduced-motion:reduce){
+      html.p-motion .reveal,html.p-motion .stagger>*,html.p-motion .stack .layer{opacity:1!important;transform:none!important;transition:none!important}
+      html.p-motion .stack .layer:nth-child(1){transform:translateY(-108px) scale(.92)!important}
+      html.p-motion .stack .layer:nth-child(2){transform:translateY(-66px) scale(.94)!important}
+      html.p-motion .stack .layer:nth-child(3){transform:translateY(-24px) scale(.96)!important}
+      html.p-motion .stack .layer:nth-child(4){transform:translateY(18px) scale(.98)!important}
+      html.p-motion .stack .layer:nth-child(5){transform:translateY(60px)!important}
+      html.p-motion .stack .layer:nth-child(6){transform:translateY(102px) scale(1.02)!important}
+    }
+  </style>
+  <script>
+    (function(){try{if(window.matchMedia&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&("IntersectionObserver"in window))document.documentElement.classList.add("p-motion")}catch(e){}})();
+  </script>
+</head>
+<body>
+  <header class="hdr">
+    <div class="shell hdr__in">
+      <a class="brand" href="/products/pay/" aria-label="Simpli-FI Pay — home">
+        <span class="brand__mark">
+          <svg viewBox="0 0 34 34" aria-hidden="true">
+            <g fill="none" stroke="#f4f2ee" stroke-width="2" stroke-linecap="round">
+              <path d="M8 11V9a1 1 0 0 1 1-1h2"/><path d="M26 11V9a1 1 0 0 0-1-1h-2"/>
+              <path d="M8 23v2a1 1 0 0 0 1 1h2"/><path d="M26 23v2a1 1 0 0 1-1 1h-2"/>
+            </g>
+            <text x="17" y="22.4" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="15" fill="#f4f2ee">$</text>
+          </svg>
+        </span>
+        <span>Simpli-FI&nbsp;<span class="tag">Pay</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__lnk" href="#object">The object</a>
+        <a class="nav__lnk" href="#capabilities">What it does</a>
+        <a class="nav__lnk" href="#trust">Trust</a>
+        <a class="nav__back" href="/">&larr; Simpli-FI Money</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="kicker reveal">Pay-by-bank, built for the books</p>
+          <h1 class="reveal">Payments should arrive <span class="u">ready for the books.</span></h1>
+          <p class="hero__lede reveal">Most payment tools hand you money and a mess to reconcile. Simpli-FI Pay attaches the invoice and its purpose to the payment before it moves &mdash; so what lands is already coded, matched, and audit-ready.</p>
+          <div class="hero__cta reveal">
+            <a class="btn btn--primary" href="#early-access">Get early access <span class="btn__ar" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--ghost" href="#object">See how it works</a>
+          </div>
+          <div class="hero__meta reveal">
+            <span class="devtag"><i></i> In development</span>
+            <span class="hero__note">Scan &middot; choose bank &middot; pay</span>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="object">
+            <div class="object__scan">
+              <div class="qr">
+                <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+                <svg viewBox="0 0 100 100" width="118" height="118" role="img" aria-label="Payment QR">
+                  <rect width="100" height="100" fill="none"/>
+                  <!-- finder patterns -->
+                  <g fill="#050505">
+                    <path d="M4 4h26v26H4Zm5 5v16h16V9Z"/><rect x="13" y="13" width="8" height="8"/>
+                    <path d="M70 4h26v26H70Zm5 5v16h16V9Z"/><rect x="79" y="13" width="8" height="8"/>
+                    <path d="M4 70h26v26H4Zm5 5v16h16V75Z"/><rect x="13" y="79" width="8" height="8"/>
+                  </g>
+                  <!-- data modules -->
+                  <g fill="#050505">
+                    <rect x="38" y="8" width="6" height="6"/><rect x="50" y="8" width="6" height="6"/><rect x="62" y="8" width="6" height="6"/>
+                    <rect x="38" y="20" width="6" height="6"/><rect x="56" y="20" width="6" height="6"/>
+                    <rect x="8" y="38" width="6" height="6"/><rect x="20" y="38" width="6" height="6"/><rect x="38" y="38" width="6" height="6"/><rect x="50" y="38" width="6" height="6"/><rect x="68" y="38" width="6" height="6"/><rect x="80" y="38" width="6" height="6"/><rect x="92" y="38" width="6" height="6"/>
+                    <rect x="14" y="50" width="6" height="6"/><rect x="32" y="50" width="6" height="6"/><rect x="44" y="50" width="6" height="6"/><rect x="62" y="50" width="6" height="6"/><rect x="86" y="50" width="6" height="6"/>
+                    <rect x="8" y="62" width="6" height="6"/><rect x="26" y="62" width="6" height="6"/><rect x="50" y="62" width="6" height="6"/><rect x="68" y="62" width="6" height="6"/><rect x="80" y="62" width="6" height="6"/><rect x="92" y="62" width="6" height="6"/>
+                    <rect x="44" y="74" width="6" height="6"/><rect x="62" y="74" width="6" height="6"/><rect x="86" y="74" width="6" height="6"/>
+                    <rect x="38" y="86" width="6" height="6"/><rect x="56" y="86" width="6" height="6"/><rect x="74" y="86" width="6" height="6"/><rect x="92" y="86" width="6" height="6"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="object__rows">
+              <div class="orow"><span class="k">For</span><span class="v">Annual membership dues<small>2026 &middot; renewal</small></span></div>
+              <div class="orow"><span class="k">To</span><span class="v">Northgate Trade Association<small>Verified payee</small></span></div>
+              <div class="orow"><span class="k">Code</span><span class="v">4010 &middot; Membership revenue</span></div>
+              <div class="orow"><span class="k">Support</span><span class="v">billing@northgate.org</span></div>
+            </div>
+            <div class="object__stamp">
+              <svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9"/></svg>
+              <b>Verified payment object</b><span>ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE OBJECT -->
+    <section id="object">
+      <div class="shell idea__grid">
+        <div class="sec-head reveal" style="margin-bottom:0">
+          <p class="kicker">Not a wallet. Not a checkout button.</p>
+          <h2>Every QR is <em>one verified payment object.</em></h2>
+          <p>A consumer app is built for the moment money moves. Simpli-FI Pay is built for everything that has to be true after: the right member, the right invoice, the right accounting category, the recurring authorization, and the record that proves it. All of it travels with the payment.</p>
+          <div class="proofstrip">
+            <span>1 QR</span><span>1 choice</span><span>1 ledger row</span><span>1 owner</span>
+          </div>
+        </div>
+        <div class="compare reveal" aria-hidden="true">
+          <div class="compare__row was">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 7h18v12H3z"/><path d="M3 11h18"/><path d="M7 15h4"/></svg></span>
+            <div><h4>The usual way</h4><p>Money arrives with no context. Someone matches the deposit, codes the revenue, chases the purpose, and files the proof &mdash; after the fact.</p></div>
+          </div>
+          <div class="compare__row now">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></span>
+            <div><h4>With Simpli-FI Pay</h4><p>The setup happens once, before the QR goes out. The payment lands already matched to the member, coded to the account, and receipted &mdash; nothing to clean up.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section id="capabilities" class="caps">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="kicker">What it does</p>
+          <h2>The work that used to happen after the money.</h2>
+          <p>Turn on what an organization needs; each piece takes another manual step off the desk.</p>
+        </div>
+        <div class="bento stagger">
+          <article class="cap">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M15 15h3v3M18 13v0"/></svg></div>
+            <h3>One approved object per QR</h3>
+            <p>Each code resolves to a governed request for one specific thing &mdash; dues, an invoice, an event, a sponsorship, a donation. It carries the verified payee, the approved item, the accounting code, and where support goes. No raw bank data ever rides in the QR.</p>
+            <div class="cap__tag">Purpose &middot; payee &middot; coding</div>
+          </article>
+          <article class="cap">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/><path d="M9 7h6"/></svg></div>
+            <h3>A calm path for the payer</h3>
+            <p>Scan, confirm the organization and the item, choose checking or savings, approve, keep the receipt. Pay once or set it recurring. The app stays calm because the business did the setup first.</p>
+            <div class="cap__tag">Scan &middot; choose bank &middot; done</div>
+          </article>
+          <article class="cap">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H4z"/><path d="M4 20h16"/><path d="M8 9h5M8 12h8"/></svg></div>
+            <h3>A dashboard that holds the context</h3>
+            <p>Build a request with a live QR and link preview, an item catalog, approvals, an owner, an expiration, and QuickBooks-ready coding &mdash; before it ever goes live. The context you normally chase later is set up front.</p>
+            <div class="cap__tag">Requests &middot; catalog &middot; approvals</div>
+          </article>
+          <article class="cap">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+            <h3>Lifecycle you control</h3>
+            <p>Requests can be paused, expired, reviewed, supported, and audited. No stale codes floating around, no mystery links that outlive their purpose.</p>
+            <div class="cap__tag">Pause &middot; expire &middot; review</div>
+          </article>
+          <article class="cap">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M17 17l2 2 3-3"/></svg></div>
+            <h3>Reconciliation, done as it lands</h3>
+            <p>Every payment maps to its item, member, and event with a QuickBooks-ready CSV export mapped to your chart of accounts. CSV first; a direct sync follows once the accounting-integration controls are in place.</p>
+            <div class="cap__tag">Matched &middot; coded &middot; exportable</div>
+          </article>
+          <article class="cap">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M4 20c0-3 2.5-5 5-5s5 2 5 5"/><path d="M16 5l2 2 3-3"/></svg></div>
+            <h3>Roles and an audit trail</h3>
+            <p>Owner, finance, operations, and a read-only auditor each see exactly their part. Every change is written to an append-only record, so the proof is there when someone asks for it.</p>
+            <div class="cap__tag">Roles &middot; append-only log</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANATOMY — dark signature -->
+    <section id="anatomy" class="anat">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="kicker">Anatomy of a verified payment object</p>
+          <h2>Six things travel <em>with the money.</em></h2>
+          <p>A number by itself tells you a payment happened. The object tells you what it was for, who it went to, how it should book, and how to prove it &mdash; the part no wallet, no checkout button, and no bank transfer can carry.</p>
+        </div>
+        <div class="anat__grid">
+          <div class="stack reveal" aria-hidden="true">
+            <div class="layer"><span class="dot"></span><span class="lb">Purpose</span><span class="val">Dues &middot; 2026</span></div>
+            <div class="layer"><span class="dot"></span><span class="lb">Verified payee</span><span class="val">Northgate</span></div>
+            <div class="layer"><span class="dot"></span><span class="lb">Accounting code</span><span class="val">4010</span></div>
+            <div class="layer"><span class="dot"></span><span class="lb">Lifecycle state</span><span class="val">Approved</span></div>
+            <div class="layer"><span class="dot"></span><span class="lb">Support owner</span><span class="val">billing@</span></div>
+            <div class="layer is-proof"><span class="dot"></span><span class="lb">Audit proof</span><span class="val">signed</span></div>
+          </div>
+          <ol class="anat__list reveal">
+            <li><b>Purpose</b><p><strong>What the money is for.</strong> One specific item &mdash; not a blank amount into a blank account.</p></li>
+            <li><b>Verified payee</b><p><strong>Who it goes to.</strong> The organization is confirmed before a single code is issued.</p></li>
+            <li><b>Accounting code</b><p><strong>How it books.</strong> Pre-mapped to your chart of accounts, so revenue codes itself.</p></li>
+            <li><b>Lifecycle state</b><p><strong>Where it stands.</strong> Draft, approved, paid, receipted, or expired &mdash; always current.</p></li>
+            <li><b>Support owner</b><p><strong>Who answers for it.</strong> A named route for questions, attached to the request.</p></li>
+            <li><b>Audit proof</b><p><strong>How you prove it.</strong> A signed, append-only record &mdash; the layer that earns the gold.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section id="trust">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="kicker">Why you can trust it</p>
+          <h2>Built so the money moves the careful way.</h2>
+          <p>Handling other people&rsquo;s payments is a responsibility, not a feature. Simpli-FI Pay is designed so that&rsquo;s true by construction.</p>
+        </div>
+        <div class="tenets stagger">
+          <div class="tenet"><div class="n">01</div><h4>Bank-to-bank by design</h4><p>The architecture is built to move money directly between bank accounts, so the platform is designed to avoid holding your funds in between. The payer chooses a linked checking or savings account &mdash; not a stored balance.</p></div>
+          <div class="tenet"><div class="n">02</div><h4>No account numbers in the code</h4><p>A QR carries the request, never raw bank details. Account information is entered by the payer, in their own banking step, and never travels in the object.</p></div>
+          <div class="tenet"><div class="n">03</div><h4>Every action on the record</h4><p>Requests, approvals, edits, and payments are written to an append-only audit trail. Access is scoped by role, and the read-only auditor can see it all without touching anything.</p></div>
+          <div class="tenet"><div class="n">04</div><h4>Built toward SOC 2</h4><p>Independent SOC 2 Type II assurance is on the roadmap and shaping how it&rsquo;s built &mdash; a standard we&rsquo;re working toward, not a badge we claim today.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section id="audience">
+      <div class="shell aud">
+        <div class="sec-head reveal" style="margin-bottom:0">
+          <p class="kicker">Who it&rsquo;s for</p>
+          <h2>For organizations that lose time after the money comes in.</h2>
+        </div>
+        <ul class="aud__list reveal">
+          <li><b>i</b> Associations and professional societies collecting annual dues</li>
+          <li><b>ii</b> Nonprofits and civic groups taking donations and sponsorships</li>
+          <li><b>iii</b> Event operators invoicing exhibitors, members, and attendees</li>
+          <li><b>iv</b> Finance teams and treasurers who reconcile it all afterward</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CURRENT STATE — honest gate -->
+    <section id="state">
+      <div class="shell">
+        <div class="sec-head reveal" style="margin-bottom:1.4rem">
+          <p class="kicker">Where it stands, honestly</p>
+          <h2>In development, and clear about it.</h2>
+        </div>
+        <div class="state__panel reveal">
+          <p style="color:var(--muted);max-width:56ch">Simpli-FI Pay is a working prototype in active development. Here is exactly what that means today, with nothing dressed up.</p>
+          <div class="state__rows">
+            <div class="state__row"><span class="m on">By design</span><p>Pay-by-bank and the verified payment object<small>The payer flow and the payee dashboard exist as a prototype on sandbox data.</small></p></div>
+            <div class="state__row"><span class="m on">Free</span><p>No fee to the person paying<small>The payer app is free. An optional concierge setup for organizations is a flat one-time fee, arranged outside the app.</small></p></div>
+            <div class="state__row"><span class="m">In progress</span><p>Real money movement<small>Live bank-to-bank settlement is gated behind the payment-rail structure, a written payments-counsel opinion, and production controls. It is not enabled.</small></p></div>
+            <div class="state__row"><span class="m">Roadmap</span><p>Direct accounting sync and SOC 2<small>Export is CSV first; direct QuickBooks sync and independent SOC 2 assurance are roadmap targets, not current features.</small></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section id="early-access">
+      <div class="shell cta reveal">
+        <h2>Stop cleaning up payments <em>after they arrive.</em></h2>
+        <p>Simpli-FI Pay is forming its first controlled pilots. Join the early-access list to help shape a payment layer that arrives ready for the books &mdash; and be first in when it opens.</p>
+        <a class="btn btn--primary" href="mailto:admin@simpli-fi-money.com?subject=Simpli-FI%20Pay%20early%20access">Get early access <span class="btn__ar" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell foot">
+      <a class="home" href="/">&larr; Part of Simpli-FI Money</a>
+      <p class="foot__note">Simpli-FI Pay is a product of <a href="/">Simpli-FI Money</a>, a venture of Simpli-FI OS. In active development and not yet generally available. It does not move real funds today, and nothing here is an offer of payment, banking, or financial services. SOC 2 Type II is a roadmap target, not a current certification.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement;
+      var els=[].slice.call(document.querySelectorAll(".reveal, .stagger, .stack, .object"));
+      function showAll(){els.forEach(function(e){e.classList.add("in")})}
+      if(!root.classList.contains("p-motion")){showAll();return;}
+      try{
+        var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px",threshold:.12});
+        els.forEach(function(e){io.observe(e)});
+      }catch(e){showAll()}
+      window.addEventListener("load",function(){setTimeout(showAll,4000)});
+    })();
+  </script>
+</body>
+</html>

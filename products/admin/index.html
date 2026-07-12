@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simpli-FI Admin — the autonomous back office for every business you run</title>
+  <meta name="description" content="One autonomous back office for every business you run — compliance, bookkeeping, payroll, taxes, invoicing, CRM. Let the builder build and share their story. Simpli-FI Admin does the rest. In development. A Simpli-FI Money venture." />
+  <meta name="theme-color" content="#001E17" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://simpli-fi-money.com/products/admin/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Simpli-FI Admin" />
+  <meta property="og:title" content="Simpli-FI Admin — you build, we handle the rest" />
+  <meta property="og:description" content="The autonomous back office for any business — compliance, bookkeeping, payroll, taxes, invoicing, CRM — across every business you own. In development. A Simpli-FI Money venture." />
+  <meta property="og:url" content="https://simpli-fi-money.com/products/admin/" />
+  <meta property="og:image" content="https://simpli-fi-money.com/products/admin/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Simpli-FI Admin — you build, we handle the rest. The autonomous back office for any business." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Simpli-FI Admin — you build, we handle the rest" />
+  <meta name="twitter:description" content="The autonomous back office for any business — across every business you own. In development." />
+  <meta name="twitter:image" content="https://simpli-fi-money.com/products/admin/og-card.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <style>
+    :root {
+      --canopy:#001E17; --fern:#002E24; --moss:#064E3B;
+      --neon:#CCFF00; --red:#D60036; --orange:#FF5F1F; --teal:#14B8A6; --orchid:#D946EF;
+      --w: #ffffff;
+      --w70: rgba(255,255,255,.72); --w50: rgba(255,255,255,.52); --w35: rgba(255,255,255,.36);
+      --hair: rgba(204,255,0,.14); --hair-soft: rgba(255,255,255,.08);
+      --disp:"Avenir Next", Avenir, ui-sans-serif, system-ui, sans-serif;
+      --mono:"SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+      --shell:76rem; --gutter:clamp(1.25rem, .8rem + 2.4vw, 2.75rem);
+      --ease:cubic-bezier(.22,1,.36,1);
+      color-scheme:dark;
+    }
+    *,*::before,*::after{box-sizing:border-box}*{margin:0}
+    html{-webkit-text-size-adjust:100%}
+    body{
+      background:var(--canopy); color:var(--w);
+      font-family:var(--disp); font-size:1.05rem; line-height:1.6; font-weight:400;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; position:relative;
+    }
+    /* faint color atmosphere + interactive jungle forest (mouse-reactive; see script) */
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:
+        radial-gradient(85% 55% at 84% 10%, rgba(214,0,54,.15), transparent 62%),
+        radial-gradient(80% 60% at 8% 92%, rgba(217,70,239,.12), transparent 62%),
+        radial-gradient(70% 50% at 58% 44%, rgba(255,95,31,.07), transparent 60%),
+        radial-gradient(65% 55% at 50% 100%, rgba(20,184,166,.09), transparent 66%);}
+    #forest{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+    img,svg{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    ::selection{background:var(--neon);color:var(--canopy)}
+    :focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
+
+    .shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--gutter);position:relative;z-index:2}
+    .kicker{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--neon)}
+    .glass{background:rgba(0,46,36,.72);border:1px solid var(--hair)}
+
+    /* header */
+    .hdr{position:sticky;top:0;z-index:50;background:rgba(0,30,23,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair-soft)}
+    .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.5rem}
+    .brand{display:inline-flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.12rem;letter-spacing:-.02em;color:var(--w)}
+    .brand__mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--fern);border:1px solid var(--hair);box-shadow:0 0 22px rgba(204,255,0,.08)}
+    .brand__mark svg{width:22px;height:22px;color:var(--neon)}
+    .brand__mark .tree-l{transform-box:view-box;transform-origin:7px 22px;animation:swayL 4s var(--ease) infinite}
+    .brand__mark .tree-r{transform-box:view-box;transform-origin:13px 22px;animation:swayR 4.8s var(--ease) infinite}
+    @keyframes swayL{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+    @keyframes swayR{0%,100%{transform:rotate(2.6deg)}50%{transform:rotate(-2.6deg)}}
+    .brand .tag{color:var(--neon)}
+    .nav{display:flex;align-items:center;gap:clamp(1rem, .4rem + 1.6vw, 2.2rem)}
+    .nav__lnk{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--w35);transition:color .2s var(--ease)}
+    .nav__lnk:hover{color:var(--neon)}
+    .nav__back{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--w50)}
+    .nav__back:hover{color:var(--neon)}
+    @media(max-width:48rem){.nav__lnk{display:none}}
+
+    /* buttons */
+    .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:1rem;font-weight:600;font-size:.98rem;letter-spacing:.01em;
+      cursor:pointer;border:1px solid transparent;transition:transform .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease);position:relative;overflow:hidden}
+    .btn--primary{background:var(--neon);color:var(--canopy);font-weight:700}
+    .btn--primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -14px rgba(204,255,0,.5)}
+    .btn--ghost{background:rgba(0,46,36,.5);border-color:var(--hair-soft);color:var(--w)}
+    .btn--ghost:hover{border-color:var(--hair);color:var(--neon)}
+    .btn__ar{transition:transform .25s var(--ease)}.btn:hover .btn__ar{transform:translateX(3px)}
+
+    /* honest status — understated, no glowing dot */
+    .devtag{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--w50);
+      border:1px solid var(--hair-soft);border-radius:8px;padding:.34rem .7rem}
+    .devtag i{width:5px;height:5px;background:var(--neon);border-radius:1px}
+
+    section{position:relative;z-index:2;padding-block:clamp(4rem, 2rem + 7vw, 8rem)}
+    .sec-head{max-width:54ch;display:grid;gap:1rem;margin-bottom:clamp(2.2rem, 1.2rem + 2.6vw, 3.6rem)}
+    .sec-head h2{font-weight:700;font-size:clamp(2rem, 1.4rem + 2.6vw, 3.4rem);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+    .sec-head h2 em{font-style:normal;color:var(--neon)}
+    .sec-head p{color:var(--w50);font-size:1.1rem;max-width:58ch;text-wrap:pretty;font-weight:300}
+
+    /* hero */
+    .hero{padding-top:clamp(3.5rem, 2rem + 6vw, 6.5rem)}
+    .hero__grid{display:grid;gap:clamp(2.5rem, 1rem + 5vw, 4.5rem);align-items:center}
+    @media(min-width:62rem){.hero__grid{grid-template-columns:1.08fr .92fr}}
+    .hero h1{font-weight:700;font-size:clamp(2.7rem, 1.5rem + 5.2vw, 5.4rem);line-height:.98;letter-spacing:-.04em;margin-top:1.4rem;text-wrap:balance}
+    .hero h1 .lo{color:var(--w35);font-weight:600}
+    .hero h1 .hi{color:var(--neon)}
+    .hero__lede{margin-top:1.6rem;max-width:40ch;font-size:clamp(1.1rem, 1rem + .5vw, 1.32rem);color:var(--w70);font-weight:300;text-wrap:pretty}
+    .hero__cta{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.9rem 1rem;align-items:center}
+    .hero__meta{margin-top:1.8rem;display:flex;gap:1rem 1.4rem;flex-wrap:wrap;align-items:center}
+
+    /* hero visual — back office status panel */
+    .ops{border-radius:1.6rem;padding:1.5rem;position:relative;overflow:hidden}
+    .ops__scan{position:absolute;left:0;right:0;height:34%;top:-34%;background:linear-gradient(180deg,transparent,rgba(204,255,0,.06),transparent);animation:scan 5.5s linear infinite;pointer-events:none}
+    @keyframes scan{to{transform:translateY(430%)}}
+    .ops__top{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--w35)}
+    .ops__dial{display:flex;align-items:center;gap:1.3rem;margin:1.1rem 0 1.2rem}
+    .ops__ring{width:104px;height:104px;flex:none;position:relative}
+    .ops__ring svg{transform:rotate(-90deg)}
+    .ops__ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+    .ops__ring .num b{font-size:1.9rem;font-weight:700;color:var(--neon);letter-spacing:-.02em;line-height:1}
+    .ops__ring .num span{font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;color:var(--neon);text-transform:uppercase}
+    .ops__caption h4{font-size:1.05rem;font-weight:600}
+    .ops__caption p{font-family:var(--mono);font-size:.68rem;color:var(--w35);letter-spacing:.06em;margin-top:.3rem}
+    .ops__rows{display:grid;gap:.5rem}
+    .ops__row{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:.78rem;padding:.6rem .8rem;border:1px solid var(--hair-soft);border-radius:.7rem;background:rgba(0,30,23,.5)}
+    .ops__row .k{color:var(--w50)}
+    .ops__row .v{color:var(--neon);display:inline-flex;align-items:center;gap:.4rem}
+    .ops__row .v svg{width:13px;height:13px}
+
+    /* bento capability cards — 3D tactical hover */
+    .bento{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));perspective:2200px}
+    .cap{--edge:var(--neon);position:relative;border-radius:1.4rem;padding:1.7rem 1.6rem 1.9rem;transform-style:preserve-3d;
+      transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease)}
+    .cap:hover{transform:translateY(-10px) translateX(-4px) rotateX(7deg) rotateY(-8deg);border-color:var(--edge);box-shadow:5px 5px 0 var(--edge),10px 10px 0 color-mix(in oklab,var(--edge) 45%,transparent)}
+    .cap__ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--canopy);border:1px solid var(--hair-soft);margin-bottom:1.1rem;transform:translateZ(38px);transition:transform .5s var(--ease)}
+    .cap:hover .cap__ico{transform:translateZ(38px) scale(1.08) rotate(-4deg)}
+    .cap__ico svg{width:24px;height:24px;color:var(--edge)}
+    .cap h3{font-size:1.2rem;font-weight:600;letter-spacing:-.01em;margin-bottom:.5rem;transform:translateZ(24px)}
+    .cap p{color:var(--w50);font-size:.96rem;line-height:1.55;font-weight:300;transform:translateZ(14px)}
+    .cap__tag{margin-top:1.1rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--w35);transform:translateZ(8px)}
+
+    /* multi-business band */
+    .multi{background:rgba(0,46,36,.3);border-block:1px solid var(--hair-soft)}
+    .multi__grid{display:grid;gap:clamp(2rem,1rem + 3vw,3.5rem);align-items:center}
+    @media(min-width:58rem){.multi__grid{grid-template-columns:1fr 1fr}}
+    .nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+    .node{border-radius:1rem;padding:1rem .9rem;text-align:center;transition:transform .3s var(--ease),border-color .3s var(--ease)}
+    .node:hover{transform:translateY(-4px);border-color:var(--hair)}
+    .node svg{width:22px;height:22px;color:var(--neon);margin:0 auto .5rem}
+    .node span{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--w50)}
+    .node--hub{grid-column:1 / -1;background:rgba(204,255,0,.06);border-color:var(--hair)}
+    .node--hub span{color:var(--neon)}
+
+    /* trust */
+    .tenets{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));margin-top:.5rem}
+    .tenet{border-radius:1.1rem;padding:1.4rem}
+    .tenet .n{font-family:var(--mono);color:var(--neon);font-size:.78rem;letter-spacing:.1em}
+    .tenet h4{font-size:1.1rem;font-weight:600;margin:.6rem 0 .5rem}
+    .tenet p{color:var(--w50);font-size:.94rem;line-height:1.55;font-weight:300}
+
+    /* audience */
+    .aud{display:grid;gap:1.4rem}
+    @media(min-width:56rem){.aud{grid-template-columns:.8fr 1.2fr;align-items:center}}
+    .aud__list{display:grid;gap:0}
+    .aud__list li{list-style:none;display:flex;gap:1rem;align-items:baseline;padding:1.05rem 0;border-top:1px solid var(--hair-soft);font-size:1.06rem;color:var(--w)}
+    .aud__list li:last-child{border-bottom:1px solid var(--hair-soft)}
+    .aud__list li b{font-family:var(--mono);color:var(--neon);font-size:.8rem;font-weight:500;width:2rem;flex:none}
+
+    /* closing */
+    .cta{text-align:center;display:grid;gap:1.4rem;justify-items:center}
+    .cta h2{font-weight:700;font-size:clamp(2.2rem, 1.5rem + 3vw, 4rem);line-height:1;letter-spacing:-.03em;max-width:18ch;text-wrap:balance}
+    .cta h2 em{font-style:normal;color:var(--neon)}
+    .cta p{color:var(--w50);max-width:54ch;font-weight:300}
+    .access-form{width:min(100%,42rem);display:grid;grid-template-columns:1fr 1fr auto;gap:.7rem;text-align:left}
+    .access-form label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    .access-form input{min-height:3.5rem;border:1px solid var(--hair);border-radius:.75rem;background:var(--fern);color:var(--w);padding:.8rem 1rem;font:inherit}
+    .access-form input::placeholder{color:var(--w50)}
+    .access-form .trap{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+    .form-status{min-height:1.6rem;color:var(--w70);font-family:var(--mono);font-size:.74rem}
+    @media(max-width:44rem){.access-form{grid-template-columns:1fr}.access-form .btn{justify-content:center}}
+
+    footer{border-top:1px solid var(--hair-soft);background:#001510;padding-block:2.8rem;position:relative;z-index:2}
+    .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+    .foot a.home{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--w50)}
+    .foot a.home:hover{color:var(--neon)}
+    .foot__note{color:var(--w35);font-size:.8rem;max-width:60ch;line-height:1.55;font-weight:300}
+    .foot__note a{color:var(--w50);text-decoration:underline;text-underline-offset:2px;transition:color .2s var(--ease)}
+    .foot__note a:hover{color:var(--neon)}
+
+    /* motion: scroll reveals — fail-open */
+    .reveal{opacity:1}
+    html.j-motion .reveal{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    html.j-motion .reveal.in{opacity:1;transform:none}
+    html.j-motion .stagger>*{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    html.j-motion .stagger.in>*{opacity:1;transform:none}
+    html.j-motion .stagger.in>*:nth-child(2){transition-delay:.07s}
+    html.j-motion .stagger.in>*:nth-child(3){transition-delay:.14s}
+    html.j-motion .stagger.in>*:nth-child(4){transition-delay:.21s}
+    html.j-motion .stagger.in>*:nth-child(5){transition-delay:.28s}
+    html.j-motion .stagger.in>*:nth-child(6){transition-delay:.35s}
+    @media(prefers-reduced-motion:reduce){
+      .ops__scan,.brand__mark svg *{animation:none}
+      html.j-motion .reveal,html.j-motion .stagger>*{opacity:1!important;transform:none!important;transition:none!important}
+    }
+  </style>
+  <script>
+    (function(){try{if(window.matchMedia&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&("IntersectionObserver"in window))document.documentElement.classList.add("j-motion")}catch(e){}})();
+  </script>
+</head>
+<body>
+  <canvas id="forest" aria-hidden="true"></canvas>
+
+  <header class="hdr">
+    <div class="shell hdr__in">
+      <a class="brand" href="/products/admin/" aria-label="Simpli-FI Admin — home">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="tree-l"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/></g><g class="tree-r"><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></g></svg></span>
+        <span>Simpli-FI&nbsp;<span class="tag">Admin</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__lnk" href="#back-office">One back office</a>
+        <a class="nav__lnk" href="#capabilities">What it runs</a>
+        <a class="nav__lnk" href="#trust">Trust</a>
+        <a class="nav__back" href="/">&larr; Simpli-FI Money</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="kicker reveal">The autonomous back office for any business</p>
+          <h1 class="reveal">You build. <span class="hi">We handle the rest.</span></h1>
+          <p class="hero__lede reveal">One system runs the entire back office behind your business &mdash; compliance, books, payroll, taxes, invoicing, CRM, email, and calendar &mdash; across every entity you own. You approve what matters; it does the work.</p>
+          <div class="hero__cta reveal">
+            <a class="btn btn--primary" href="#early-access">Get early access <span class="btn__ar" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--ghost" href="#capabilities">See what it runs</a>
+          </div>
+          <div class="hero__meta reveal">
+            <span class="devtag"><i></i> In development</span>
+            <span style="font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--w35)">One login &middot; every business you own</span>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="ops glass">
+            <div class="ops__scan"></div>
+            <div class="ops__top"><span>Back office &middot; status</span><span>Northgate Studio, LLC</span></div>
+            <div class="ops__dial">
+              <div class="ops__ring">
+                <svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="8"/><circle cx="52" cy="52" r="46" fill="none" stroke="#CCFF00" stroke-width="8" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="17" style="filter:drop-shadow(0 0 6px rgba(204,255,0,.4))"/></svg>
+                <div class="num"><b>94</b><span>on&nbsp;track</span></div>
+              </div>
+              <div class="ops__caption"><h4>Everything&rsquo;s handled</h4><p>4 items need a look</p></div>
+            </div>
+            <div class="ops__rows">
+              <div class="ops__row"><span class="k">Entity &middot; annual report</span><span class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> filed</span></div>
+              <div class="ops__row"><span class="k">Books &middot; October</span><span class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> reconciled</span></div>
+              <div class="ops__row"><span class="k">Payroll &middot; next run</span><span class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> scheduled</span></div>
+              <div class="ops__row"><span class="k">Taxes &middot; Q4 estimate</span><span class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> set aside</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONE BACK OFFICE -->
+    <section id="back-office">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="kicker">One back office</p>
+          <h2>Every business runs on the same invisible machine. <em>We run it for you.</em></h2>
+          <p>Every business carries the same load behind the scenes: an entity to keep in good standing, books to reconcile, people to pay, taxes to file, revenue to collect, customers to follow up, an inbox and calendar that never quit. It&rsquo;s the work nobody starts a business to do &mdash; and it&rsquo;s the work that quietly eats the hours you meant to spend building. Simpli-FI Admin runs all of it. One system. The full back office. Handled.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section id="capabilities">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="kicker">What it runs</p>
+          <h2>The whole back office, in one place.</h2>
+          <p>Turn on what you need; it grows with the business.</p>
+        </div>
+        <div class="bento stagger">
+          <article class="cap glass" style="--edge:var(--neon)">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></div>
+            <h3>Compliance &amp; entity upkeep</h3>
+            <p>Keep any entity in good standing &mdash; from a simple LLC all the way to licensed, regulated obligations. Deadlines tracked, filings prepared, nothing lapses.</p>
+            <div class="cap__tag">Registrations &middot; deadlines &middot; filings</div>
+          </article>
+          <article class="cap glass" style="--edge:var(--teal)">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.4"/></svg></div>
+            <h3>Bookkeeping</h3>
+            <p>Transactions categorized and accounts reconciled as you go. Your books stay close-ready instead of becoming a year-end scramble.</p>
+            <div class="cap__tag">Reconciliation &middot; categorization &middot; ledger</div>
+          </article>
+          <article class="cap glass" style="--edge:var(--orange)">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></div>
+            <h3>Payroll &amp; taxes</h3>
+            <p>Everyone paid on time, withholdings handled, filings prepared and calendared. No missed dates, no surprise penalties.</p>
+            <div class="cap__tag">Payroll &middot; withholding &middot; estimates</div>
+          </article>
+          <article class="cap glass" style="--edge:var(--red)">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18"/><path d="M16 7.5c0-1.7-1.8-2.5-4-2.5s-4 .9-4 2.6c0 3.7 8 2 8 5.6 0 1.8-1.9 2.8-4 2.8s-4-1-4-2.8"/></svg></div>
+            <h3>Revenue &amp; invoicing</h3>
+            <p>Invoices out, payments followed up, revenue reconciled. The money you&rsquo;re owed stops slipping through the cracks.</p>
+            <div class="cap__tag">Invoices &middot; collection &middot; cash view</div>
+          </article>
+          <article class="cap glass" style="--edge:var(--orchid)">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><path d="M4 20c0-3 2.5-5 5-5s5 2 5 5"/><path d="M16 4a3 3 0 0 1 0 6M18 20c0-2.4-1-4.2-2.5-5"/></svg></div>
+            <h3>CRM, email &amp; calendar</h3>
+            <p>Contacts kept current, threads organized, meetings booked. Your day runs without you babysitting six different tools.</p>
+            <div class="cap__tag">Contacts &middot; inbox &middot; schedule</div>
+          </article>
+          <article class="cap glass" style="--edge:var(--neon)">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 16h5"/></svg></div>
+            <h3>Documents</h3>
+            <p>Every contract, filing, and record read, sorted, and findable the second you need it.</p>
+            <div class="cap__tag">Vault &middot; versions &middot; e-signature</div>
+          </article>
+          <article class="cap glass" style="--edge:var(--orchid)">
+            <div class="cap__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6l2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5z"/><path d="M9.4 8.4l1.1 1.1 2-2.2M9.4 12.6l1.1 1.1 2-2.2M9.4 16.8l1.1 1.1 2-2.2"/></svg></div>
+            <h3>SOPs &amp; policies, written for you</h3>
+            <p>Standard operating procedures, policies, and playbooks &mdash; drafted and kept current from your industry&rsquo;s rules and norms, so &ldquo;how we do this&rdquo; lives in a document, not just in your head.</p>
+            <div class="cap__tag">Industry intel &middot; SOPs &middot; policies</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL YOUR BUSINESSES -->
+    <section id="multi" class="multi">
+      <div class="shell multi__grid">
+        <div class="sec-head reveal" style="margin-bottom:0">
+          <p class="kicker">All your businesses</p>
+          <h2>Run one business or ten &mdash; from <em>one</em> back office.</h2>
+          <p>Run one business or ten from a single login. The side LLC, the agency, the fund, the nonprofit &mdash; every entity you own lives in one back office with one source of truth. Drill into any single business, or see them all at once. Never log into six systems to answer one question again.</p>
+        </div>
+        <div class="nodes reveal" aria-hidden="true">
+          <div class="node glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V9l8-5 8 5v11z"/><path d="M9 20v-6h6v6"/></svg><span>Studio, LLC</span></div>
+          <div class="node glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8"/></svg><span>Agency</span></div>
+          <div class="node glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M6 21V8l6-4 6 4v13"/><path d="M10 21v-5h4v5"/></svg><span>Fund I, LP</span></div>
+          <div class="node node--hub glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/></svg><span>One Simpli-FI Admin back office</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section id="trust">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="kicker">Why you can trust it</p>
+          <h2>An operator you can hand the keys to.</h2>
+          <p>Running the back office means touching the money and the record. Simpli-FI Admin is built so that&rsquo;s earned, not assumed.</p>
+        </div>
+        <div class="tenets stagger">
+          <div class="tenet glass"><div class="n">01</div><h4>Numbers checked before you see them</h4><p>Critical figures are computed and cross-checked two independent ways. If they don&rsquo;t agree, it stops and asks a human &mdash; it never quietly guesses.</p></div>
+          <div class="tenet glass"><div class="n">02</div><h4>AI assists. You decide.</h4><p>It reads, drafts, categorizes, and organizes the busywork &mdash; then puts the filing, the payment, the send in front of you to approve. Nothing irreversible happens on its own.</p></div>
+          <div class="tenet glass"><div class="n">03</div><h4>Your data stays yours</h4><p>Every business is walled off on every request, secrets live outside the code, and every change is written to an audit trail you can read.</p></div>
+          <div class="tenet glass"><div class="n">04</div><h4>Built toward SOC 2</h4><p>Independent SOC 2 Type II assurance is on the roadmap and shaping how it&rsquo;s built &mdash; a standard we&rsquo;re working toward, not a badge we claim today.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section id="audience">
+      <div class="shell aud">
+        <div class="sec-head reveal" style="margin-bottom:0">
+          <p class="kicker">Who it&rsquo;s for</p>
+          <h2>For the builder who&rsquo;s also the whole back office.</h2>
+        </div>
+        <ul class="aud__list reveal">
+          <li><b>i</b> Solo founders who are also the bookkeeper, the filer, and the payroll department</li>
+          <li><b>ii</b> Operators running several businesses who are tired of a separate stack for each</li>
+          <li><b>iii</b> Agencies, studios, and small teams that want the ops handled, not hired for</li>
+          <li><b>iv</b> Funds and nonprofits that carry a heavier compliance load and can&rsquo;t let it slip</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section id="early-access">
+      <div class="shell cta reveal">
+        <h2>Let the builder build. <em>Admin does the rest.</em></h2>
+        <p>Simpli-FI Admin is in active development. Join the early-access list now &mdash; help shape the back office that runs your businesses, and be first in when it opens.</p>
+        <form class="access-form" id="access-form">
+          <label for="access-email">Work email</label>
+          <input id="access-email" name="email" type="email" autocomplete="email" placeholder="Work email" required />
+          <label for="access-company">Company</label>
+          <input id="access-company" name="company" autocomplete="organization" placeholder="Company (optional)" />
+          <label class="trap" for="access-website">Website</label>
+          <input class="trap" id="access-website" name="website" tabindex="-1" autocomplete="off" />
+          <button class="btn btn--primary" type="submit">Get early access <span class="btn__ar" aria-hidden="true">&rarr;</span></button>
+        </form>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p style="font-size:.82rem">Prefer email? <a href="mailto:admin@simpli-fi-money.com?subject=Simpli-FI%20Admin%20early%20access" style="text-decoration:underline;text-underline-offset:3px">Write to admin@simpli-fi-money.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell foot">
+      <a class="home" href="/">&larr; Part of Simpli-FI Money</a>
+      <p class="foot__note">Simpli-FI Admin is a product of <a href="/">Simpli-FI Money</a>, a venture of Simpli-FI OS. In active development and not yet generally available. Nothing here is an offer of financial, legal, tax, or accounting services. SOC 2 Type II is a roadmap target, not a current certification.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var form=document.getElementById('access-form'),status=document.getElementById('form-status');
+      if(!form||!status)return;
+      form.addEventListener('submit',async function(event){
+        event.preventDefault();
+        var button=form.querySelector('button');
+        button.disabled=true;status.textContent='Saving your request…';
+        try{
+          var payload=Object.fromEntries(new FormData(form).entries());
+          var result=await fetch('/api/early-access',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+          var data=await result.json();
+          if(!result.ok)throw new Error(data.error||'Request failed.');
+          form.reset();status.textContent='You’re on the list. We’ll be in touch.';
+        }catch(error){status.textContent=error.message+' You can also email admin@simpli-fi-money.com.';}
+        finally{button.disabled=false;}
+      });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var root=document.documentElement;
+      var els=[].slice.call(document.querySelectorAll(".reveal, .stagger"));
+      function showAll(){els.forEach(function(e){e.classList.add("in")})}
+      if(!root.classList.contains("j-motion")){showAll();return;}
+      try{
+        var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px",threshold:.1});
+        els.forEach(function(e){io.observe(e)});
+      }catch(e){showAll()}
+      window.addEventListener("load",function(){setTimeout(showAll,4000)});
+    })();
+  </script>
+
+  <!-- Interactive jungle forest — faint, mouse-reactive (trees lean from the cursor + parallax) -->
+  <script>
+  (function(){
+    var canvas=document.getElementById('forest'); if(!canvas) return;
+    var ctx=canvas.getContext('2d');
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W=0,H=0,dpr=1,trees=[],raf=null,mouse={x:-9999,y:0,on:false};
+    var TINTS=['#10B981','#10B981','#0FA87A','#14B8A6','#CCFF00','#FF5F1F','#D946EF'];
+    function rnd(a,b){return a+Math.random()*(b-a);}
+    function pine(h,w){var i,ty,th,tw;ctx.beginPath();
+      for(i=0;i<3;i++){ty=-h*(i/3);th=h/3*1.42;tw=w*(1-i*0.22);
+        ctx.moveTo(-tw/2,ty);ctx.lineTo(0,ty-th);ctx.lineTo(tw/2,ty);ctx.closePath();}
+      ctx.fill();ctx.fillRect(-w*0.05,0,w*0.1,h*0.13);}
+    function round(h,w){ctx.beginPath();ctx.ellipse(0,-h*0.6,w*0.52,h*0.5,0,0,6.283);ctx.fill();
+      ctx.fillRect(-w*0.05,-h*0.18,w*0.1,h*0.18);}
+    function seed(){trees=[];var n=Math.max(9,Math.round(W/92)),i;
+      for(i=0;i<n;i++){var d=Math.random();
+        trees.push({x:Math.random()*W,y:H+rnd(2,18),depth:d,
+          h:rnd(48,104)*(0.55+d*0.75),w:rnd(20,34)*(0.55+d*0.75),
+          kind:Math.random()<0.74?0:1,tint:TINTS[(Math.random()*TINTS.length)|0],
+          ph:Math.random()*6.283,sp:rnd(0.32,0.6),px:0});}
+      trees.sort(function(a,b){return a.depth-b.depth;});}
+    function resize(){dpr=Math.min(window.devicePixelRatio||1,2);
+      W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);seed();if(reduce)draw(0);}
+    function draw(now){ctx.clearRect(0,0,W,H);var t=now*0.001,i,tr,mx,sway,dx,dd,infl;
+      mx=mouse.on?(mouse.x-W/2)/(W/2):0;
+      for(i=0;i<trees.length;i++){tr=trees[i];
+        tr.px=-mx*40*tr.depth;
+        sway=reduce?0:Math.sin(t*tr.sp+tr.ph)*0.05;
+        if(mouse.on&&!reduce){dx=(tr.x+tr.px)-mouse.x;dd=Math.abs(dx);infl=Math.max(0,1-dd/240);
+          sway+=(dx>=0?1:-1)*infl*infl*0.55*(0.5+tr.depth);}
+        ctx.save();ctx.translate(tr.x+tr.px,tr.y);ctx.rotate(sway);
+        ctx.globalAlpha=0.07+tr.depth*0.15;ctx.fillStyle=tr.tint;
+        tr.kind===0?pine(tr.h,tr.w):round(tr.h,tr.w);ctx.restore();}
+      ctx.globalAlpha=1;if(!reduce)raf=requestAnimationFrame(draw);}
+    window.addEventListener('resize',resize,{passive:true});
+    if(!reduce){window.addEventListener('mousemove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;},{passive:true});
+      window.addEventListener('mouseout',function(e){if(!e.relatedTarget)mouse.on=false;},{passive:true});}
+    resize();if(!reduce)raf=requestAnimationFrame(draw);
+  })();
+  </script>
+
+  <!-- All-browser animated favicon: redraw the swaying two-trees to a canvas each frame -->
+  <script>
+  (function(){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var link=document.querySelector('link[rel="icon"]');if(!link)return;
+    var S=64,c=document.createElement('canvas');c.width=S;c.height=S;var g=c.getContext('2d');
+    var pL=new Path2D('M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z'),
+        pLt=new Path2D('M7 16v6'),pRt=new Path2D('M13 19v3'),
+        pR=new Path2D('M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5');
+    var last=0,sc=S/24;
+    function frame(now){
+      if(!document.hidden&&now-last>70){last=now;
+        g.clearRect(0,0,S,S);g.save();g.scale(sc,sc);
+        g.strokeStyle='#CCFF00';g.lineWidth=1.7;g.lineCap='round';g.lineJoin='round';
+        var t=now*0.001;
+        g.save();g.translate(7,22);g.rotate(Math.sin(t*1.5)*0.06);g.translate(-7,-22);g.stroke(pL);g.stroke(pLt);g.restore();
+        g.save();g.translate(13,22);g.rotate(Math.sin(t*1.3+1)*-0.05);g.translate(-13,-22);g.stroke(pRt);g.stroke(pR);g.restore();
+        g.restore();
+        try{link.href=c.toDataURL('image/png');link.type='image/png';}catch(e){}
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>
