@@ -557,8 +557,8 @@ a { color: inherit; }
 /* ---------- motion: restrained ---------- */
 .reveal { opacity: 1; }
 html.ready .reveal {
-  opacity: 1;
-  animation: none;
+  opacity: 0;
+  animation: rise 0.95s var(--ease) forwards;
 }
 html.ready .reveal.d1 { animation-delay: 0.06s; }
 html.ready .reveal.d2 { animation-delay: 0.14s; }
@@ -569,7 +569,7 @@ html.ready .reveal.d4 { animation-delay: 0.3s; }
   to   { opacity: 1; transform: translateY(0); }
 }
 .hero__plate { transition: opacity 1.2s var(--ease); }
-html.ready .hero__plate { opacity: 1; animation: none; }
+html.ready .hero__plate { opacity: 0; animation: fadein 1.4s var(--ease) 0.15s forwards; }
 @keyframes fadein { to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -595,8 +595,8 @@ html.sfm-motion .suite .sec-head,
 html.sfm-motion #work .sec-head,
 html.sfm-motion .audience .sec-head,
 html.sfm-motion .footer__top {
-  opacity: 1;
-  transform: none;
+  opacity: 0;
+  transform: translateY(18px);
   transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
 }
 html.sfm-motion .suite .sec-head.in,
@@ -611,8 +611,8 @@ html.sfm-motion .footer__top.in {
 html.sfm-motion .ledger > .ledger__row,
 html.sfm-motion .principles > .principle,
 html.sfm-motion .audience__list > .audience__item {
-  opacity: 1;
-  transform: none;
+  opacity: 0;
+  transform: translateY(16px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
 html.sfm-motion .ledger.in > .ledger__row,
