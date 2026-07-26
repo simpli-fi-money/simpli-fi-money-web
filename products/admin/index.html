@@ -53,14 +53,33 @@
       font-family:var(--disp); font-size:1.05rem; line-height:1.6; font-weight:400;
       -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; position:relative;
     }
-    /* faint color atmosphere over the engraved canopy (canvas below; see script) */
+    /* faint color atmosphere over the engraved canopy */
     body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
       background:
         radial-gradient(85% 55% at 84% 10%, rgba(214,0,54,.15), transparent 62%),
         radial-gradient(80% 60% at 8% 92%, rgba(217,70,239,.12), transparent 62%),
         radial-gradient(70% 50% at 58% 44%, rgba(255,95,31,.07), transparent 60%),
         radial-gradient(65% 55% at 50% 100%, rgba(20,184,166,.09), transparent 66%);}
-    #canopy{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    /* The Canopy — a single engraved plate, brought to life by Higgsfield (image-to-video).
+       The foliage stirs gently in place; the frame never moves. */
+    #canopy{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+    #canopy video,#canopy img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+      width:100%;min-width:720px;height:auto;display:block;mix-blend-mode:screen;opacity:.40}
+    /* fireflies — their own fixed overlay layered between the ferns (z-index 0) and the content
+       (z-index 2): in front of the foliage, behind all UI graphics. Each blooms slowly, drifts,
+       fades, then reappears in a new random spot (see script). pointer-events:none. */
+    #fireflies{position:fixed;inset:0;z-index:1;pointer-events:none}
+    .firefly{position:absolute;width:var(--s,6px);height:var(--s,6px);border-radius:50%;opacity:0;
+      background:radial-gradient(circle,#f6ffc8 0%,#dcff5a 30%,rgba(204,255,0,0) 68%);
+      box-shadow:0 0 calc(var(--s,6px)*2.6) calc(var(--s,6px)*0.55) rgba(204,255,0,.5);
+      mix-blend-mode:screen;will-change:opacity,transform;
+      animation:firefly var(--dur,10s) var(--delay,0s) ease-in-out infinite}
+    @keyframes firefly{
+      0%,11%{opacity:0;transform:translate(0,0) scale(.5)}
+      45%{opacity:var(--peak,.95);transform:translate(var(--dx,6px),calc(-1*var(--dy,16px))) scale(1)}
+      66%{opacity:var(--peak,.95)}
+      90%,100%{opacity:0;transform:translate(calc(var(--dx,6px)*1.6),calc(-2*var(--dy,16px))) scale(.7)}}
+    @media(prefers-reduced-motion:reduce){#fireflies{display:none}}
 
     img,svg{display:block;max-width:100%}
     a{color:inherit;text-decoration:none}
@@ -68,26 +87,35 @@
     :focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
 
     .shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--gutter);position:relative;z-index:2}
-    .kicker{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--neon)}
+    .kicker{font-family:var(--mono);font-weight:500;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:var(--neon)}
     .glass{background:rgba(0,46,36,.42);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--hair)}
 
     /* header */
     .hdr{position:sticky;top:0;z-index:50;background:rgba(0,30,23,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair-soft)}
-    .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.5rem}
-    .brand{display:inline-flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.12rem;letter-spacing:-.02em;color:var(--w)}
-    .brand__mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--fern);border:1px solid var(--hair);box-shadow:0 0 22px rgba(204,255,0,.08)}
-    .brand__mark svg{width:22px;height:22px;color:var(--neon)}
+    .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:5.5rem}
+    .brand{display:inline-flex;align-items:center;gap:1rem;font-weight:700;font-size:1.68rem;letter-spacing:-.02em;color:var(--w);white-space:nowrap}
+    .brand__mark{width:51px;height:51px;display:grid;place-items:center;border-radius:16px;background:var(--fern);border:1px solid var(--hair);box-shadow:0 0 26px rgba(204,255,0,.1)}
+    .brand__mark svg{width:33px;height:33px;color:var(--neon)}
     .brand__mark .tree-l{transform-box:view-box;transform-origin:7px 22px;animation:swayL 4s var(--ease) infinite}
     .brand__mark .tree-r{transform-box:view-box;transform-origin:13px 22px;animation:swayR 4.8s var(--ease) infinite}
     @keyframes swayL{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
     @keyframes swayR{0%,100%{transform:rotate(2.6deg)}50%{transform:rotate(-2.6deg)}}
     .brand .tag{color:var(--neon)}
-    .nav{display:flex;align-items:center;gap:clamp(1rem, .4rem + 1.6vw, 2.2rem)}
-    .nav__lnk{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--w35);transition:color .2s var(--ease)}
+    .nav{display:flex;align-items:center;gap:clamp(1.25rem, .5rem + 1.9vw, 2.6rem)}
+    .nav__lnk{font-family:var(--mono);font-size:1.05rem;letter-spacing:.16em;text-transform:uppercase;color:var(--w35);transition:color .2s var(--ease)}
     .nav__lnk:hover{color:var(--neon)}
-    .nav__back{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--w50)}
+    .nav__back{font-family:var(--mono);font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase;color:var(--w50);white-space:nowrap}
     .nav__back:hover{color:var(--neon)}
-    @media(max-width:48rem){.nav__lnk{display:none}}
+    @media(max-width:48rem){
+      .nav__lnk{display:none}
+      /* on phones the 1.5x brand + back-link can't share one line — scale the bar down to fit */
+      .hdr__in{min-height:5rem}
+      .brand{font-size:1.3rem;gap:.7rem}
+      .brand__mark{width:40px;height:40px;border-radius:12px}
+      .brand__mark svg{width:26px;height:26px}
+      .nav__back{font-size:.82rem}
+      .nav__back-full{display:none}   /* "← Simpli-FI Money" -> "← Money" so it fits beside the brand */
+    }
 
     /* buttons */
     .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:1rem;font-weight:600;font-size:.98rem;letter-spacing:.01em;
@@ -99,8 +127,8 @@
     .btn__ar{transition:transform .25s var(--ease)}.btn:hover .btn__ar{transform:translateX(3px)}
 
     /* honest status — understated, no glowing dot */
-    .devtag{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--w50);
-      border:1px solid var(--hair-soft);border-radius:8px;padding:.34rem .7rem}
+    .devtag{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--w50);
+      border:1px solid var(--hair-soft);border-radius:8px;padding:.42rem .8rem}
     .devtag i{width:5px;height:5px;background:var(--neon);border-radius:1px}
 
     section{position:relative;z-index:2;padding-block:clamp(4rem, 2rem + 7vw, 8rem)}
@@ -124,15 +152,15 @@
     .ops{border-radius:1.6rem;padding:1.5rem;position:relative;overflow:hidden}
     .ops__scan{position:absolute;left:0;right:0;height:34%;top:-34%;background:linear-gradient(180deg,transparent,rgba(204,255,0,.06),transparent);animation:scan 5.5s linear infinite;pointer-events:none}
     @keyframes scan{to{transform:translateY(430%)}}
-    .ops__top{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--w35)}
+    .ops__top{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--w35)}
     .ops__dial{display:flex;align-items:center;gap:1.3rem;margin:1.1rem 0 1.2rem}
     .ops__ring{width:104px;height:104px;flex:none;position:relative}
     .ops__ring svg{transform:rotate(-90deg)}
     .ops__ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
     .ops__ring .num b{font-size:1.9rem;font-weight:700;color:var(--neon);letter-spacing:-.02em;line-height:1}
-    .ops__ring .num span{font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;color:var(--neon);text-transform:uppercase}
+    .ops__ring .num span{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;color:var(--neon);text-transform:uppercase}
     .ops__caption h4{font-size:1.05rem;font-weight:600}
-    .ops__caption p{font-family:var(--mono);font-size:.68rem;color:var(--w35);letter-spacing:.06em;margin-top:.3rem}
+    .ops__caption p{font-family:var(--mono);font-size:.76rem;color:var(--w35);letter-spacing:.05em;margin-top:.3rem}
     .ops__rows{display:grid;gap:.5rem}
     .ops__row{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:.78rem;padding:.6rem .8rem;border:1px solid var(--hair-soft);border-radius:.7rem;background:rgba(0,30,23,.5)}
     .ops__row .k{color:var(--w50)}
@@ -149,7 +177,7 @@
     .cap__ico svg{width:24px;height:24px;color:var(--edge)}
     .cap h3{font-size:1.2rem;font-weight:600;letter-spacing:-.01em;margin-bottom:.5rem;transform:translateZ(24px)}
     .cap p{color:var(--w50);font-size:.96rem;line-height:1.55;font-weight:300;transform:translateZ(14px)}
-    .cap__tag{margin-top:1.1rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--w35);transform:translateZ(8px)}
+    .cap__tag{margin-top:1.1rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--w35);transform:translateZ(8px)}
 
     /* multi-business band */
     .multi{background:rgba(0,46,36,.3);border-block:1px solid var(--hair-soft)}
@@ -159,7 +187,7 @@
     .node{border-radius:1rem;padding:1rem .9rem;text-align:center;transition:transform .3s var(--ease),border-color .3s var(--ease)}
     .node:hover{transform:translateY(-4px);border-color:var(--hair)}
     .node svg{width:22px;height:22px;color:var(--neon);margin:0 auto .5rem}
-    .node span{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--w50)}
+    .node span{font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--w50)}
     .node--hub{grid-column:1 / -1;background:rgba(204,255,0,.06);border-color:var(--hair)}
     .node--hub span{color:var(--neon)}
 
@@ -183,17 +211,10 @@
     .cta h2{font-weight:700;font-size:clamp(2.2rem, 1.5rem + 3vw, 4rem);line-height:1;letter-spacing:-.03em;max-width:18ch;text-wrap:balance}
     .cta h2 em{font-style:normal;color:var(--neon)}
     .cta p{color:var(--w50);max-width:54ch;font-weight:300}
-    .access-form{width:min(100%,42rem);display:grid;grid-template-columns:1fr 1fr auto;gap:.7rem;text-align:left}
-    .access-form label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-    .access-form input{min-height:3.5rem;border:1px solid var(--hair);border-radius:.75rem;background:var(--fern);color:var(--w);padding:.8rem 1rem;font:inherit}
-    .access-form input::placeholder{color:var(--w50)}
-    .access-form .trap{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
-    .form-status{min-height:1.6rem;color:var(--w70);font-family:var(--mono);font-size:.74rem}
-    @media(max-width:44rem){.access-form{grid-template-columns:1fr}.access-form .btn{justify-content:center}}
 
     footer{border-top:1px solid var(--hair-soft);background:#001510;padding-block:2.8rem;position:relative;z-index:2}
     .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
-    .foot a.home{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--w50)}
+    .foot a.home{font-family:var(--mono);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--w50)}
     .foot a.home:hover{color:var(--neon)}
     .foot__note{color:var(--w35);font-size:.8rem;max-width:60ch;line-height:1.55;font-weight:300}
     .foot__note a{color:var(--w50);text-decoration:underline;text-underline-offset:2px;transition:color .2s var(--ease)}
@@ -218,9 +239,18 @@
   <script>
     (function(){try{if(window.matchMedia&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&("IntersectionObserver"in window))document.documentElement.classList.add("j-motion")}catch(e){}})();
   </script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BusinessApplication","name":"Simpli-FI Admin","description":"The autonomous back office for emerging RIAs and fund managers under $200M AUM.","url":"https://simpli-fi-money.com/products/admin/","applicationCategory":"FinanceApplication","operatingSystem":"Web","publisher":{"@id":"https://simpli-fi-money.com/#org"}}</script>
 </head>
 <body>
-  <canvas id="canopy" aria-hidden="true"></canvas>
+  <div id="canopy" aria-hidden="true">
+    <video id="canopyVid" autoplay muted loop playsinline preload="auto" poster="canopy/canopy-poster.webp">
+      <source src="canopy/canopy-loop.mp4" type="video/mp4" />
+      <img src="canopy/canopy-poster.webp" alt="" />
+    </video>
+  </div>
+  <div id="fireflies" aria-hidden="true"></div>
 
   <header class="hdr">
     <div class="shell hdr__in">
@@ -232,7 +262,7 @@
         <a class="nav__lnk" href="#back-office">One back office</a>
         <a class="nav__lnk" href="#capabilities">What it runs</a>
         <a class="nav__lnk" href="#trust">Trust</a>
-        <a class="nav__back" href="/">&larr; Simpli-FI Money</a>
+        <a class="nav__back" href="/">&larr; <span class="nav__back-full">Simpli-FI </span>Money</a>
       </nav>
     </div>
   </header>
@@ -251,7 +281,7 @@
           </div>
           <div class="hero__meta reveal">
             <span class="devtag"><i></i> In development</span>
-            <span style="font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--w35)">One login &middot; every business you own</span>
+            <span style="font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;color:var(--w35)">One login &middot; every business you own</span>
           </div>
         </div>
 
@@ -398,17 +428,7 @@
       <div class="shell cta reveal">
         <h2>Let the builder build. <em>Admin does the rest.</em></h2>
         <p>Simpli-FI Admin is in active development. Join the early-access list now &mdash; help shape the back office that runs your businesses, and be first in when it opens.</p>
-        <form class="access-form" id="access-form">
-          <label for="access-email">Work email</label>
-          <input id="access-email" name="email" type="email" autocomplete="email" placeholder="Work email" required />
-          <label for="access-company">Company</label>
-          <input id="access-company" name="company" autocomplete="organization" placeholder="Company (optional)" />
-          <label class="trap" for="access-website">Website</label>
-          <input class="trap" id="access-website" name="website" tabindex="-1" autocomplete="off" />
-          <button class="btn btn--primary" type="submit">Get early access <span class="btn__ar" aria-hidden="true">&rarr;</span></button>
-        </form>
-        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        <p style="font-size:.82rem">Prefer email? <a href="mailto:admin@simpli-fi-money.com?subject=Simpli-FI%20Admin%20early%20access" style="text-decoration:underline;text-underline-offset:3px">Write to admin@simpli-fi-money.com</a>.</p>
+        <a class="btn btn--primary" href="mailto:hello@simpli-fi-money.com?subject=Simpli-FI%20Admin%20early%20access">Get early access <span class="btn__ar" aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
   </main>
@@ -419,26 +439,6 @@
       <p class="foot__note">Simpli-FI Admin is a product of <a href="/">Simpli-FI Money</a>, a venture of Simpli-FI OS. In active development and not yet generally available. Nothing here is an offer of financial, legal, tax, or accounting services. SOC 2 Type II is a roadmap target, not a current certification.</p>
     </div>
   </footer>
-
-  <script>
-    (function(){
-      var form=document.getElementById('access-form'),status=document.getElementById('form-status');
-      if(!form||!status)return;
-      form.addEventListener('submit',async function(event){
-        event.preventDefault();
-        var button=form.querySelector('button');
-        button.disabled=true;status.textContent='Saving your request…';
-        try{
-          var payload=Object.fromEntries(new FormData(form).entries());
-          var result=await fetch('/api/early-access',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
-          var data=await result.json();
-          if(!result.ok)throw new Error(data.error||'Request failed.');
-          form.reset();status.textContent='You’re on the list. We’ll be in touch.';
-        }catch(error){status.textContent=error.message+' You can also email admin@simpli-fi-money.com.';}
-        finally{button.disabled=false;}
-      });
-    })();
-  </script>
 
   <script>
     (function(){
@@ -454,110 +454,47 @@
     })();
   </script>
 
-  <!-- The Canopy — engraved-watermark ground (three intaglio plates, additive-composited).
-       A pool of light trails the cursor and catches the linework, the way tilting a banknote
-       reveals its watermark. Camera-style inertial parallax; slow breathing; fail-open. -->
+  <!-- The Canopy — one engraved plate, animated by Higgsfield (image-to-video). The foliage
+       sways gently in place; the frame never moves. -->
   <script>
   (function(){
-    var canvas=document.getElementById('canopy'); if(!canvas) return;
-    var ctx=canvas.getContext('2d'); if(!ctx) return;
+    var base=document.getElementById('canopyVid'); if(!base) return;
     var rmq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
     var reduce=!!(rmq&&rmq.matches);
-    var fine=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
-    var BG='#001E17';
-    var LAYERS=[
-      {src:'canopy/canopy-far.webp',  a:0.40, px:9,  py:4,  br:2.2, bs:0.10, lit:0.0,  sink:0.04},
-      {src:'canopy/canopy-mid.webp',  a:0.26, px:24, py:10, br:3.2, bs:0.13, lit:0.55, sink:0.24},
-      {src:'canopy/canopy-near.webp', a:0.32, px:46, py:19, br:4.2, bs:0.08, lit:0.82, sink:0.36}
-    ];
-    var W=0,H=0,dpr=1,raf=null,ready=0,born=0,last=0,
-        tx=0,ty=0,cx=0,cy=0,              /* parallax target / current (lerped) */
-        lx=-1,ly=-1,ltx=-1,lty=-1,        /* light current / target (desktop only) */
-        litK=0,litT=0;                    /* light strength: fades in on move, out on exit */
-    var lit=document.createElement('canvas'),lctx=lit.getContext('2d'),LR=340,grad=null,gscale=1;
-    LAYERS.forEach(function(L){var im=new Image();im.decoding='async';im.fetchPriority='low';
-      im.onload=function(){L.img=im;done();};
-      im.onerror=function(){L.dead=true;done();};   /* fail-open per plate, not all-or-nothing */
-      im.src=L.src;});
-    function done(){ready++;if(ready===LAYERS.length)start();}
-    function buildLight(){ /* hoisted: depends only on LR/dpr, not on the cursor — rebuilt on resize */
-      gscale=lit.width/(LR*2);
-      grad=lctx.createRadialGradient(LR,LR,0,LR,LR,LR);
-      grad.addColorStop(0,'rgba(0,0,0,.85)');grad.addColorStop(0.55,'rgba(0,0,0,.32)');grad.addColorStop(1,'rgba(0,0,0,0)');}
-    function fitCover(L){ /* cover, overscanned so parallax never bares an edge */
-      var s=Math.max(W/L.img.width,H/L.img.height)*1.07;
-      return {w:L.img.width*s,h:L.img.height*s};}
-    function resize(){
-      var w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(window.devicePixelRatio||1,1.75);
-      if(w===W&&h===H&&d===dpr&&grad)return;   /* ignore no-op resizes (e.g. iOS URL-bar show/hide) */
-      W=w;H=h;dpr=d;
-      canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      LR=Math.min(340,Math.round(Math.max(W,H)*0.30));   /* scale the pool to the viewport */
-      lit.width=lit.height=Math.round(LR*2*dpr);
-      buildLight();
-      for(var i=0;i<LAYERS.length;i++){var L=LAYERS[i];if(L.img)L.fit=fitCover(L);}
-      if(reduce&&ready===LAYERS.length)draw(0,true);}
-    function place(L,f,t){
-      var bx=reduce?0:Math.sin(t*L.bs+L.br)*L.br,
-          by=reduce?0:Math.sin(t*L.bs*0.8+L.br*2)*L.br;
-      return {x:(W-f.w)/2-cx*L.px+bx,y:H-f.h+H*L.sink-cy*L.py+by+6};}
-    function draw(now,once){
-      if(!once){
-        if(last&&now-last<(fine?32:40)){raf=requestAnimationFrame(draw);return;} /* ~30fps / ~24fps */
-        var dt=last?Math.min(now-last,80):16.7; last=now;
-        var kC=1-Math.pow(1-0.045,dt/16.7), kL=1-Math.pow(1-0.075,dt/16.7), kS=1-Math.pow(1-0.06,dt/16.7);
-        cx+=(tx-cx)*kC; cy+=(ty-cy)*kC;
-        if(!isFinite(cx))cx=0; if(!isFinite(cy))cy=0;   /* belt-and-suspenders against non-finite input */
-        if(fine&&ltx>=0){ if(lx<0){lx=ltx;ly=lty;} lx+=(ltx-lx)*kL; ly+=(lty-ly)*kL; litK+=(litT-litK)*kS; }
-      }
-      var t=now*0.001;
-      var fade=once?1:Math.min(1,(now-born)/1400);
-      ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-      ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
-      ctx.globalCompositeOperation='lighter';
-      var i,L,f,p,pos=[];
-      for(i=0;i<LAYERS.length;i++){L=LAYERS[i];
-        if(!L.img||L.dead){pos.push(null);continue;}
-        f=L.fit||(L.fit=fitCover(L));p=place(L,f,t);pos.push(p);
-        ctx.globalAlpha=L.a*fade; ctx.drawImage(L.img,p.x,p.y,f.w,f.h);}
-      /* desktop light pass: re-draw plate regions near the cursor, shaped by a radial falloff */
-      if(fine&&!once&&lx>=0&&litK>0.02&&fade>0.35){
-        var R=LR;
-        lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,lit.width,lit.height);
-        lctx.setTransform(gscale,0,0,gscale,0,0);
-        lctx.globalCompositeOperation='lighter';
-        for(i=0;i<LAYERS.length;i++){L=LAYERS[i];if(!L.lit||!L.img||L.dead)continue;p=pos[i];if(!p)continue;
-          f=L.fit; lctx.globalAlpha=L.lit; lctx.drawImage(L.img,p.x-(lx-R),p.y-(ly-R),f.w,f.h);}
-        lctx.globalCompositeOperation='destination-in';lctx.globalAlpha=1;
-        lctx.fillStyle=grad;lctx.fillRect(0,0,R*2,R*2);
-        lctx.globalCompositeOperation='source-atop';lctx.globalAlpha=0.16;  /* a whisper of house neon */
-        lctx.fillStyle='#CCFF00';lctx.fillRect(0,0,R*2,R*2);
-        ctx.globalAlpha=litK;ctx.globalCompositeOperation='lighter';
-        ctx.drawImage(lit,lx-R,ly-R,R*2,R*2);}
-      ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
-      if(!once)raf=requestAnimationFrame(draw);}
-    function start(){resize();if(reduce){draw(0,true);return;}
-      born=performance.now();last=0;raf=requestAnimationFrame(draw);}
-    function run(){if(!raf&&ready===LAYERS.length){last=0;raf=requestAnimationFrame(draw);}}
-    function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}}
-    window.addEventListener('resize',resize,{passive:true});
-    if(fine){
-      window.addEventListener('mousemove',function(e){ if(!W||!H)return;   /* guard: no divide-by-zero pre-layout */
-        tx=e.clientX/W-0.5;ty=e.clientY/H-0.5;ltx=e.clientX;lty=e.clientY;litT=1;},{passive:true});
-      window.addEventListener('mouseout',function(e){if(!e.relatedTarget){tx=0;ty=0;litT=0;}},{passive:true}); /* recenter + fade the pool */
-    }else{
-      window.addEventListener('scroll',function(){ if(!H)return;
-        var m=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-        ty=(scrollY/m-0.5)*0.6;},{passive:true});
+    var RATE=0.8;   /* a touch slower than real time — a calm, unhurried sway */
+
+    function play(){ try{base.playbackRate=RATE;}catch(e){}
+      var p=base.play&&base.play(); if(p&&p.catch)p.catch(function(){}); }
+    function applyMotion(){ if(reduce){ base.pause(); try{base.currentTime=0;}catch(e){} } else play(); }
+    applyMotion();
+
+    if(!reduce){
+      document.addEventListener('visibilitychange',function(){ document.hidden?base.pause():play(); });
     }
-    document.addEventListener('visibilitychange',function(){
-      if(reduce)return; if(document.hidden)stop(); else run();});
-    if(rmq&&rmq.addEventListener)rmq.addEventListener('change',function(e){ /* honor a live OS toggle */
-      reduce=e.matches;
-      if(reduce){stop();if(ready===LAYERS.length)draw(0,true);}
-      else{born=performance.now();run();}});
-    resize();   /* CRITICAL: establish W/H before any input can divide by them */
+    if(rmq&&rmq.addEventListener)rmq.addEventListener('change',function(e){ reduce=e.matches; applyMotion(); });
+  })();
+  </script>
+
+  <!-- Fireflies — slow bloom, gentle drift, then reappear elsewhere. Compositor-only (CSS), no rAF. -->
+  <script>
+  (function(){
+    var host=document.getElementById('fireflies'); if(!host) return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function rnd(a,b){return a+Math.random()*(b-a);}
+    function place(f){ /* set on each cycle at the invisible boundary — the jump is never seen */
+      f.style.left=rnd(4,95).toFixed(1)+'%';
+      f.style.top=rnd(30,94).toFixed(1)+'%';                 /* spread through the night air, denser low */
+      f.style.setProperty('--s',rnd(4,8).toFixed(1)+'px');
+      f.style.setProperty('--peak',rnd(.72,1).toFixed(2));
+      f.style.setProperty('--dx',rnd(-12,12).toFixed(1)+'px');
+      f.style.setProperty('--dy',rnd(12,26).toFixed(1)+'px');}
+    var N=window.innerWidth<640?6:11;
+    for(var i=0;i<N;i++){ var f=document.createElement('span'); f.className='firefly';
+      place(f);
+      f.style.setProperty('--dur',rnd(8,14).toFixed(1)+'s');   /* fixed per firefly to avoid mid-cycle retiming */
+      f.style.setProperty('--delay',(-rnd(0,13)).toFixed(1)+'s'); /* desync so they blink independently */
+      f.addEventListener('animationiteration',function(e){place(e.target);});
+      host.appendChild(f); }
   })();
   </script>
 
