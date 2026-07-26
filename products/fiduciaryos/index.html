@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FiduciaryOS — the board is part-time, the paperwork isn't</title>
+  <meta name="description" content="A standing board-awareness register for trustees of public retirement funds. FiduciaryOS reads everything a fund signs, files, and receives, and keeps one page current: what deserves the board's attention, with a source under every claim. Informational only, never advice. In development. A Simpli-FI Money venture." />
+  <meta name="theme-color" content="#15294d" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://simpli-fi-money.com/products/fiduciaryos/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FiduciaryOS" />
+  <meta property="og:title" content="FiduciaryOS — the board is part-time, the paperwork isn't" />
+  <meta property="og:description" content="A standing board-awareness register for trustees: the fees, deadlines, contracts, and conflicts drawn from a fund's own documents, with a source under every claim. Informational only. In development. A Simpli-FI Money venture." />
+  <meta property="og:url" content="https://simpli-fi-money.com/products/fiduciaryos/" />
+  <meta property="og:image" content="https://simpli-fi-money.com/products/fiduciaryos/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FiduciaryOS — a board-awareness register: what deserves the board's attention, with a source under every claim." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FiduciaryOS — the board is part-time, the paperwork isn't" />
+  <meta name="twitter:description" content="A standing board-awareness register for trustees, with a source under every claim. Informational only. In development." />
+  <meta name="twitter:image" content="https://simpli-fi-money.com/products/fiduciaryos/og-card.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <style>
+    @font-face{font-family:"Cormorant";src:url("fonts/cormorant-500.woff2") format("woff2");font-weight:500;font-display:swap}
+    @font-face{font-family:"Cormorant";src:url("fonts/cormorant-600.woff2") format("woff2");font-weight:600;font-display:swap}
+    @font-face{font-family:"Cormorant";src:url("fonts/cormorant-700.woff2") format("woff2");font-weight:700;font-display:swap}
+    @font-face{font-family:"Cormorant";src:url("fonts/cormorant-500-italic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
+    @font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-500.woff2") format("woff2");font-weight:500;font-display:swap}
+    @font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-600.woff2") format("woff2");font-weight:600;font-display:swap}
+    @font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+    :root{
+      --navy:#15294d; --navy-700:#1f3a6b; --navy-900:#0e1c38;
+      --ink:#1a1f29; --slate:#4a5567; --slate-300:#c7cedb; --slate-100:#eef1f6; --line:#dfe4ec;
+      --bg:#ffffff; --bg-soft:#f5f7fb;
+      --gold:#8a5a0c; --gold-bright:#c8902a; --gold-bg:#f3ead7;
+      --crit-fg:#9b1c14; --crit-bg:#fbeae8; --crit-line:#f0c4bf;
+      --high-fg:#8a4b00; --high-bg:#f7ecd9; --high-line:#e7d3a8;
+      --med-fg:#1f3a6b; --med-bg:#e9eef7; --med-line:#cdd9ee;
+      --low-fg:#1d6a3c; --low-bg:#e6f2ec; --low-line:#bfe0cd;
+      --serif:"Cormorant", Charter, Georgia, "Times New Roman", serif;
+      --sans:"Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --shell:73rem; --gutter:clamp(1.25rem, .8rem + 2.4vw, 2.75rem);
+      --ease:cubic-bezier(.22,1,.36,1);
+      --radius:12px; --shadow-sm:0 1px 2px rgba(21,41,77,.08); --shadow:0 22px 48px -30px rgba(14,28,56,.5);
+      color-scheme:light;
+    }
+    *,*::before,*::after{box-sizing:border-box}*{margin:0}
+    html{-webkit-text-size-adjust:100%}
+    body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.06rem;line-height:1.62;font-weight:400;
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;font-variant-numeric:lining-nums;position:relative}
+    img,svg{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    ::selection{background:var(--navy);color:#fff}
+    :focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:4px}
+
+    .shell{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--gutter);position:relative;z-index:2}
+    .eyebrow{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+    .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+    /* synthetic ribbon */
+    .ribbon{background:var(--gold-bg);border-bottom:1px solid var(--high-line);color:var(--high-fg);position:relative;z-index:60}
+    .ribbon__in{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:2.2rem;text-align:center;
+      font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;padding-block:.35rem;padding-inline:var(--gutter)}
+    .ribbon b{font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+    .ribbon span{color:var(--high-fg);opacity:.9}
+    @media(max-width:40rem){.ribbon span.long{display:none}}
+
+    /* header */
+    .hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.4rem}
+    .brand{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:-.005em;color:var(--navy)}
+    .brand__mark{width:36px;height:36px;flex:none}
+    .nav{display:flex;align-items:center;gap:clamp(1rem,.4rem + 1.6vw,2.1rem)}
+    .nav__lnk{font-weight:600;font-size:.82rem;letter-spacing:.02em;color:var(--slate);transition:color .2s var(--ease)}
+    .nav__lnk:hover{color:var(--navy)}
+    .nav__back{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+    .nav__back:hover{color:var(--gold)}
+    @media(max-width:52rem){.nav__lnk{display:none}}
+
+    /* buttons */
+    .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.5rem;border-radius:9px;font-family:var(--sans);font-weight:600;font-size:.98rem;cursor:pointer;border:1.5px solid transparent;transition:transform .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
+    .btn--primary{background:var(--navy);color:#fff}
+    .btn--primary:hover{transform:translateY(-2px);background:var(--navy-700);box-shadow:0 16px 34px -16px rgba(21,41,77,.6)}
+    .btn--ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+    .btn--ghost:hover{border-color:var(--navy)}
+    .btn__ar{transition:transform .25s var(--ease)}.btn:hover .btn__ar{transform:translateX(3px)}
+
+    .devtag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);border:1px solid var(--line);border-radius:6px;padding:.32rem .6rem}
+    .devtag i{width:5px;height:5px;background:var(--gold-bright);border-radius:1px}
+    .pill{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);border:1px solid var(--high-line);border-radius:999px;padding:.3rem .65rem}
+
+    section{position:relative;z-index:2;padding-block:clamp(3.6rem,2rem + 6vw,7rem)}
+    .sec-head{max-width:56ch;display:grid;gap:.9rem;margin-bottom:clamp(2rem,1.2rem + 2.4vw,3.4rem)}
+    .sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,1.5rem + 3vw,3.8rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;color:var(--navy)}
+    .sec-head h2 em{font-style:italic;color:var(--gold)}
+    .sec-head p{color:var(--slate);font-size:1.1rem;max-width:60ch;text-wrap:pretty}
+    .sec-num{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.6rem}
+    .sec-num::before{content:"";width:26px;height:1px;background:var(--gold-bright)}
+
+    /* hero */
+    .hero{padding-top:clamp(3rem,1.6rem + 5vw,5.5rem);background:linear-gradient(180deg,#fff 0%,var(--bg-soft) 100%)}
+    .hero__grid{display:grid;gap:clamp(2.5rem,1rem + 5vw,4rem);align-items:center}
+    .hero__grid>*{min-width:0}
+    @media(min-width:62rem){.hero__grid{grid-template-columns:1.02fr .98fr}}
+    .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.9rem,1.4rem + 6.2vw,5.6rem);line-height:.98;letter-spacing:-.01em;margin-top:1.2rem;color:var(--navy);text-wrap:pretty;overflow-wrap:break-word}
+    .hero h1 em{font-style:italic;color:var(--gold)}
+    .hero__lede{margin-top:1.4rem;max-width:46ch;font-size:clamp(1.08rem,1rem + .5vw,1.28rem);color:var(--slate);text-wrap:pretty}
+    .hero__cta{margin-top:1.9rem;display:flex;flex-wrap:wrap;gap:.8rem .9rem;align-items:center}
+    .hero__meta{margin-top:1.6rem;display:flex;gap:.7rem 1.1rem;flex-wrap:wrap;align-items:center}
+
+    /* hero register proof-board */
+    .register{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+    .register__head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--line);background:var(--navy);color:#fff}
+    .register__head .t{font-family:var(--serif);font-weight:600;font-size:1.12rem}
+    .register__head .s{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-300)}
+    .digest{margin:1.1rem;border-left:4px solid var(--crit-fg);background:var(--crit-bg);border-radius:0 10px 10px 0;padding:.9rem 1.1rem}
+    .digest .v{font-family:var(--serif);font-weight:600;font-size:1.4rem;color:var(--crit-fg);line-height:1.1}
+    .digest .lanes{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.55rem}
+    .digest .lanes span{font-family:var(--mono);font-size:.64rem;letter-spacing:.03em;color:var(--crit-fg);opacity:.85}
+    .register__rows{padding:0 1.1rem}
+    .frow{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.72rem .2rem;border-top:1px solid var(--line)}
+    .frow .rail{width:4px;height:2.1rem;border-radius:2px;align-self:center}
+    .frow .txt{font-size:.9rem;color:var(--ink);line-height:1.35}
+    .frow .sev{font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .45rem;border-radius:5px;white-space:nowrap}
+    .frow.crit .rail{background:var(--crit-fg)} .frow.crit .sev{background:var(--crit-bg);color:var(--crit-fg)}
+    .frow.high .rail{background:var(--high-fg)} .frow.high .sev{background:var(--high-bg);color:var(--high-fg)}
+    .frow.med .rail{background:var(--med-fg)} .frow.med .sev{background:var(--med-bg);color:var(--med-fg)}
+    .register__foot{margin:1rem 1.1rem 1.2rem;background:var(--navy);color:#fff;border-radius:10px;padding:.85rem 1.1rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .register__foot .k{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-300)}
+    .register__foot .n{font-family:var(--serif);font-weight:600;font-size:1.5rem;color:#fff}
+    .register__foot .n b{color:var(--gold-bright);font-weight:600}
+
+    /* catches */
+    .catches{background:var(--bg-soft);border-block:1px solid var(--line)}
+    .catchgrid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16.5rem),1fr))}
+    .catch{position:relative;background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 12px 12px 0;padding:1.35rem 1.4rem 1.5rem;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+    .catch:hover{transform:translateY(-4px);box-shadow:0 18px 34px -24px rgba(14,28,56,.4)}
+    .catch.crit{border-left-color:var(--crit-fg)} .catch.high{border-left-color:var(--high-fg)}
+    .catch.med{border-left-color:var(--med-fg)} .catch.low{border-left-color:var(--low-fg)}
+    .catch__k{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:.6rem}
+    .catch h3{font-family:var(--serif);font-size:1.42rem;font-weight:600;line-height:1.12;letter-spacing:-.005em;color:var(--navy);margin-bottom:.5rem}
+    .catch p{color:var(--slate);font-size:.94rem;line-height:1.5}
+    .catch__how{margin-top:.8rem;padding-top:.7rem;border-top:1px dashed var(--line);font-size:.82rem;color:var(--ink)}
+    .catch__how b{color:var(--gold);font-weight:700}
+    .catch--capstone{border-left-color:var(--navy);background:var(--navy);color:#fff}
+    .catch--capstone .catch__k{color:var(--slate-300)}
+    .catch--capstone h3{color:#fff}
+    .catch--capstone .big{font-family:var(--serif);font-weight:600;font-size:2.4rem;color:var(--gold-bright);line-height:1;margin:.3rem 0 .5rem;font-variant-numeric:tabular-nums}
+    .catch--capstone p{color:var(--slate-300)}
+
+    /* signature: register + citations + assembly */
+    .sig{background:#fff}
+    .assembly{border:1px solid var(--line);border-radius:16px;background:var(--bg-soft);padding:clamp(1.4rem,1rem + 2vw,2.4rem);margin-bottom:2.2rem}
+    .assembly__chips{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center}
+    .assembly__chips .src{font-family:var(--mono);font-size:.72rem;letter-spacing:.02em;color:var(--navy);background:#fff;border:1px solid var(--slate-300);border-radius:8px;padding:.5rem .75rem;display:flex;align-items:baseline;gap:.5rem}
+    .assembly__chips .src b{color:var(--gold);font-weight:700}
+    .assembly__eq{text-align:center;margin:1.2rem 0 .3rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+    .assembly__sum{text-align:center;font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,1.2rem + 2.5vw,2.9rem);color:var(--navy);line-height:1.05;font-variant-numeric:tabular-nums}
+    .assembly__sum b{color:var(--gold)}
+    .assembly__cap{text-align:center;color:var(--slate);font-style:italic;font-family:var(--serif);font-size:1.15rem;margin-top:.5rem}
+    .claims{display:grid;gap:.7rem}
+    .claim{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+    .claim>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:.85rem;align-items:center;padding:1rem 1.15rem;transition:background .2s var(--ease)}
+    .claim>summary::-webkit-details-marker{display:none}
+    .claim>summary:hover{background:var(--bg-soft)}
+    .claim .rail{width:4px;height:2.4rem;border-radius:2px}
+    .claim.crit .rail{background:var(--crit-fg)} .claim.high .rail{background:var(--high-fg)} .claim.med .rail{background:var(--med-fg)}
+    .claim .cl{min-width:0}
+    .claim .cl b{display:block;font-family:var(--serif);font-size:1.18rem;font-weight:600;color:var(--navy);line-height:1.15}
+    .claim .cl span{font-size:.86rem;color:var(--slate)}
+    .claim .chev{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+    .claim .chev svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+    .claim[open] .chev svg{transform:rotate(180deg)}
+    .claim__src{padding:0 1.15rem 1.15rem 3rem;display:grid;gap:.5rem}
+    .claim__src .row{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;font-family:var(--mono);font-size:.78rem;color:var(--ink);border-top:1px dashed var(--line);padding-top:.55rem}
+    .claim__src .row .lbl{color:var(--slate);text-transform:uppercase;letter-spacing:.06em;font-size:.64rem}
+    .claim__src .quote{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--ink);border-left:2px solid var(--gold-bright);padding-left:.8rem;line-height:1.4}
+
+    /* how it works / what it is not */
+    .work{background:var(--navy);color:#fff}
+    .work .sec-head h2{color:#fff}.work .sec-head h2 em{color:var(--gold-bright)}.work .sec-head p{color:var(--slate-300)}
+    .work .sec-num{color:var(--gold-bright)}.work .sec-num::before{background:var(--gold-bright)}
+    .steps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin-bottom:2.4rem}
+    .step{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:1.3rem;background:rgba(255,255,255,.03)}
+    .step .n{font-family:var(--mono);color:var(--gold-bright);font-size:.72rem;letter-spacing:.1em}
+    .step h4{font-family:var(--serif);font-size:1.24rem;font-weight:600;margin:.5rem 0 .4rem}
+    .step p{color:var(--slate-300);font-size:.9rem;line-height:1.5}
+    .isnot{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:clamp(1.4rem,1rem + 2vw,2rem);background:rgba(255,255,255,.03)}
+    .isnot h3{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin-bottom:1rem;color:#fff}
+    .isnot ul{list-style:none;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+    .isnot li{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start;font-size:.92rem;color:var(--slate-300)}
+    .isnot li b{color:#fff;font-weight:700}
+    .isnot li .x{color:var(--crit-fg);font-weight:700;margin-top:.05rem;font-family:var(--serif);font-size:1.1rem;line-height:1}
+    .work .isnot li .x{color:#e88}
+
+    /* trust */
+    .tenets{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr))}
+    .tenet{border:1px solid var(--line);border-radius:12px;padding:1.4rem;background:#fff;box-shadow:var(--shadow-sm)}
+    .tenet .n{font-family:var(--mono);color:var(--gold);font-size:.74rem;letter-spacing:.1em}
+    .tenet h4{font-family:var(--serif);font-size:1.28rem;font-weight:600;color:var(--navy);margin:.55rem 0 .5rem}
+    .tenet p{color:var(--slate);font-size:.93rem;line-height:1.55}
+
+    /* audience */
+    .aud{display:grid;gap:1.4rem}
+    @media(min-width:56rem){.aud{grid-template-columns:.85fr 1.15fr;align-items:center}}
+    .aud__list{display:grid;gap:0}
+    .aud__list li{list-style:none;display:flex;gap:1rem;align-items:baseline;padding:1.05rem 0;border-top:1px solid var(--line);font-size:1.06rem;color:var(--ink)}
+    .aud__list li:last-child{border-bottom:1px solid var(--line)}
+    .aud__list li b{font-family:var(--mono);color:var(--gold);font-size:.8rem;font-weight:500;width:2rem;flex:none}
+
+    /* closing */
+    .cta{text-align:center;display:grid;gap:1.2rem;justify-items:center}
+    .cta h2{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,1.5rem + 3.4vw,4.4rem);line-height:1;letter-spacing:-.01em;max-width:20ch;text-wrap:balance;color:var(--navy)}
+    .cta h2 em{font-style:italic;color:var(--gold)}
+    .cta p{color:var(--slate);max-width:54ch}
+
+    footer{background:var(--navy-900);color:#fff;padding-block:2.8rem;position:relative;z-index:2}
+    .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+    .foot a.home{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--slate-300)}
+    .foot a.home:hover{color:var(--gold-bright)}
+    .foot__note{color:rgba(199,206,219,.7);font-size:.8rem;max-width:64ch;line-height:1.55}
+    .foot__note a{color:var(--slate-300);text-decoration:underline;text-underline-offset:2px}
+    .foot__note a:hover{color:var(--gold-bright)}
+
+    /* motion — fail-open */
+    .reveal{opacity:1}
+    html.f-motion .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    html.f-motion .reveal.in{opacity:1;transform:none}
+    html.f-motion .stagger>*{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    html.f-motion .stagger.in>*{opacity:1;transform:none}
+    html.f-motion .stagger.in>*:nth-child(2){transition-delay:.07s}
+    html.f-motion .stagger.in>*:nth-child(3){transition-delay:.14s}
+    html.f-motion .stagger.in>*:nth-child(4){transition-delay:.21s}
+    html.f-motion .stagger.in>*:nth-child(5){transition-delay:.28s}
+    html.f-motion .stagger.in>*:nth-child(6){transition-delay:.35s}
+    @media(prefers-reduced-motion:reduce){
+      html.f-motion .reveal,html.f-motion .stagger>*{opacity:1!important;transform:none!important;transition:none!important}
+    }
+  </style>
+  <script>
+    (function(){try{if(window.matchMedia&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&("IntersectionObserver"in window))document.documentElement.classList.add("f-motion")}catch(e){}})();
+  </script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BusinessApplication","name":"FiduciaryOS","description":"Board oversight for pension trustees: allocation and fee analysis, findings tracking, and board-ready reporting.","url":"https://simpli-fi-money.com/products/fiduciaryos/","applicationCategory":"FinanceApplication","operatingSystem":"Web","publisher":{"@id":"https://simpli-fi-money.com/#org"}}</script>
+</head>
+<body>
+  <div class="ribbon">
+    <div class="ribbon__in">
+      <b>Synthetic demonstration</b>
+      <span class="long">Every fund, figure, and finding shown here is invented. Only the statutory citations are real.</span>
+    </div>
+  </div>
+
+  <header class="hdr">
+    <div class="shell hdr__in">
+      <a class="brand" href="/products/fiduciaryos/" aria-label="FiduciaryOS — home">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="8" fill="#15294d"/>
+          <rect x="6.5" y="6.5" width="27" height="27" rx="5" fill="none" stroke="#c8902a" stroke-width="1.1" opacity=".85"/>
+          <text x="20" y="26.5" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-weight="700" font-size="17" fill="#e9c75a">FO</text>
+        </svg>
+        <span>Fiduciary<span style="color:var(--gold)">OS</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav__lnk" href="#catches">What it catches</a>
+        <a class="nav__lnk" href="#register">The register</a>
+        <a class="nav__lnk" href="#trust">Trust</a>
+        <a class="nav__back" href="/">&larr; Simpli-FI Money</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">For trustees of public retirement funds</p>
+          <h1 class="reveal">The board is part-time.<br>The paperwork <em>isn&rsquo;t.</em></h1>
+          <p class="hero__lede reveal">FiduciaryOS reads everything a fund signs, files, and receives &mdash; and keeps one page current: what deserves the board&rsquo;s attention this month, sorted by what matters most, with a source under every claim.</p>
+          <div class="hero__cta reveal">
+            <a class="btn btn--primary" href="#early-access">Get early access <span class="btn__ar" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--ghost" href="#catches">See what it catches</a>
+          </div>
+          <div class="hero__meta reveal">
+            <span class="devtag"><i></i> In development</span>
+            <span class="pill">Informational only &middot; never advice</span>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="register">
+            <div class="register__head">
+              <span class="t">Board-Awareness Register</span>
+              <span class="s">Riverbend F.R.R.F. &middot; synthetic</span>
+            </div>
+            <div class="digest">
+              <div class="v">2 items need the board now.</div>
+              <div class="lanes"><span>Needs attention &middot; 2</span><span>Before the Nov 14 meeting &middot; 3</span><span>On record &middot; 6</span></div>
+            </div>
+            <div class="register__rows">
+              <div class="frow crit"><span class="rail"></span><span class="txt">The administrator&rsquo;s agreement expired in 2022 &mdash; services and payments kept flowing.</span><span class="sev">Critical</span></div>
+              <div class="frow high"><span class="rail"></span><span class="txt">A monthly fee drifted from $2,400 to $3,100 with no written amendment.</span><span class="sev">High</span></div>
+              <div class="frow med"><span class="rail"></span><span class="txt">The statutory audit is due July 29 &mdash; and no engagement letter exists.</span><span class="sev">Medium</span></div>
+            </div>
+            <div class="register__foot">
+              <span class="k">All-in vendor cost</span><span class="n"><b>$595,850</b> / yr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT IT CATCHES -->
+    <section id="catches" class="catches">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="sec-num">01 &mdash; What it catches</p>
+          <h2>The things that slip past a volunteer board.</h2>
+          <p>Not because anyone was careless &mdash; because no one is paid to read every invoice, contract, and filing line by line, every month. FiduciaryOS is. Each finding ends in a concrete next step, never a decision made for the board.</p>
+        </div>
+        <div class="catchgrid stagger">
+          <article class="catch high">
+            <div class="catch__k">Missed expenses</div>
+            <h3>A fee no engagement covers</h3>
+            <p>A $1,150-a-quarter &ldquo;maintenance retainer&rdquo; that no signed engagement accounts for.</p>
+            <div class="catch__how"><b>Caught by</b> reconciling every recurring invoice line against the signed engagement and the minutes.</div>
+          </article>
+          <article class="catch crit">
+            <div class="catch__k">Contract lapses</div>
+            <h3>An agreement that expired in 2022</h3>
+            <p>The administrator&rsquo;s contract lapsed years ago &mdash; and services and payments never paused.</p>
+            <div class="catch__how"><b>Caught by</b> extracting the term and expiry from every contract and checking it against today.</div>
+          </article>
+          <article class="catch high">
+            <div class="catch__k">Quiet price increases</div>
+            <h3>A 29% drift, unamended</h3>
+            <p>A monthly fee climbed from $2,400 to $3,100 with no written amendment on file.</p>
+            <div class="catch__how"><b>Caught by</b> comparing what&rsquo;s actually paid, period by period, against the last signed rate.</div>
+          </article>
+          <article class="catch med">
+            <div class="catch__k">Filing deadlines</div>
+            <h3>A statutory audit coming due</h3>
+            <p>The Chapter 802 audit is due July 29 &mdash; with no engagement letter in place yet.</p>
+            <div class="catch__how"><b>Caught by</b> computing Texas statutory due dates from the fund&rsquo;s own size and fiscal year-end.</div>
+          </article>
+          <article class="catch crit">
+            <div class="catch__k">Conflicts</div>
+            <h3>Both sides of the same table</h3>
+            <p>The fund&rsquo;s broker manages the landlord on the lease it&rsquo;s advising the fund to sign.</p>
+            <div class="catch__how"><b>Caught by</b> mapping every party on both sides of a transaction, then checking for the disclosure that should exist.</div>
+          </article>
+          <article class="catch catch--capstone">
+            <div class="catch__k">The one number</div>
+            <div class="big">$595,850<span style="font-size:1rem;color:var(--slate-300)"> / yr</span></div>
+            <h3>All-in vendor cost</h3>
+            <p>About 27.8 basis points, assembled from six separate sources &mdash; a figure that appears in no board packet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE: THE REGISTER -->
+    <section id="register" class="sig">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="sec-num">02 &mdash; The register</p>
+          <h2>A source under <em>every claim.</em></h2>
+          <p>Nothing here asks the board to take FiduciaryOS&rsquo;s word for it. The number no one assembles is built from parts you can see &mdash; and every finding opens to the document, page, and line it came from.</p>
+        </div>
+
+        <div class="assembly reveal">
+          <div class="assembly__chips">
+            <span class="src">Advisory <b>$214k</b></span>
+            <span class="src">Management <b>$156k</b></span>
+            <span class="src">Custody <b>$61k</b></span>
+            <span class="src">Administration <b>$92k</b></span>
+            <span class="src">Consulting <b>$48k</b></span>
+            <span class="src">Audit <b>$24k</b></span>
+          </div>
+          <div class="assembly__eq">assembled into one figure</div>
+          <div class="assembly__sum">All-in vendor cost &middot; <b>$595,850</b> / yr &middot; 27.8 bps</div>
+          <p class="assembly__cap">&mdash; a figure that appears in no packet.</p>
+        </div>
+
+        <div class="claims reveal">
+          <details class="claim crit">
+            <summary>
+              <span class="rail"></span>
+              <span class="cl"><b>The administrator&rsquo;s agreement expired in 2022.</b><span>Services and payments continued for three years past the term.</span></span>
+              <span class="chev">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="claim__src">
+              <div class="row"><span class="lbl">Document</span><span>Administration Services Agreement &middot; executed 2017</span></div>
+              <div class="row"><span class="lbl">Page &middot; clause</span><span>p. 9 &middot; &sect;7.1 Term</span></div>
+              <div class="row"><span class="lbl">Excerpt</span><span class="quote">&ldquo;This Agreement shall remain in effect for a term of five (5) years from the Effective Date&hellip;&rdquo;</span></div>
+            </div>
+          </details>
+          <details class="claim high">
+            <summary>
+              <span class="rail"></span>
+              <span class="cl"><b>A monthly fee rose 29% with no amendment.</b><span>$2,400 to $3,100, first appearing on an invoice, never in a signed change.</span></span>
+              <span class="chev">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="claim__src">
+              <div class="row"><span class="lbl">Document</span><span>Vendor invoice &middot; March vs. September</span></div>
+              <div class="row"><span class="lbl">Compared to</span><span>Last signed rate schedule &middot; Exhibit B</span></div>
+              <div class="row"><span class="lbl">Excerpt</span><span class="quote">&ldquo;Monthly service fee&hellip; $3,100.00&rdquo; &mdash; against a schedule that reads $2,400.00.</span></div>
+            </div>
+          </details>
+          <details class="claim med">
+            <summary>
+              <span class="rail"></span>
+              <span class="cl"><b>The statutory audit is due July 29.</b><span>Computed from the fund&rsquo;s size and fiscal year-end &mdash; with no engagement letter on file.</span></span>
+              <span class="chev">Source <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="claim__src">
+              <div class="row"><span class="lbl">Rule</span><span>Tex. Gov&rsquo;t Code Ch. 802 &middot; annual audit</span></div>
+              <div class="row"><span class="lbl">Computed from</span><span>Fiscal year-end + statutory window</span></div>
+              <div class="row"><span class="lbl">Status</span><span class="quote">No engagement letter located in the document set. Marked for the board.</span></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS / WHAT IT IS NOT -->
+    <section id="how" class="work">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="sec-num">03 &mdash; How it works, and what it is not</p>
+          <h2>Read in place. <em>Extracted by code.</em></h2>
+          <p>The dollar figures are computed by plain code, not guessed by a model. Run it twice, get the same number &mdash; and an auditor can re-run the work.</p>
+        </div>
+        <div class="steps stagger">
+          <div class="step"><div class="n">01</div><h4>Read in place</h4><p>Documents are read where they live. Only a source-linked map is kept &mdash; document, page, a short excerpt &mdash; never full member records.</p></div>
+          <div class="step"><div class="n">02</div><h4>Extracted by code</h4><p>Dollars are pulled by deterministic code, not model guesswork. The same input always yields the same number.</p></div>
+          <div class="step"><div class="n">03</div><h4>Member data refused</h4><p>Benefit letters and beneficiary files are refused before anything is read, and every published citation is re-screened for PII.</p></div>
+          <div class="step"><div class="n">04</div><h4>Sorted for the board</h4><p>What&rsquo;s left is one register, ranked by what matters, each item ending in a question for the record &mdash; not a verdict.</p></div>
+        </div>
+        <div class="isnot reveal">
+          <h3>What this is not</h3>
+          <ul>
+            <li><span class="x">&times;</span><span><b>Not advice.</b> Not investment, legal, tax, actuarial, or audit advice, and not a substitute for those professionals.</span></li>
+            <li><span class="x">&times;</span><span><b>Not a rating.</b> It does not score, rank, or grade any fund, vendor, or manager.</span></li>
+            <li><span class="x">&times;</span><span><b>Not a recommendation.</b> It never tells a board to hire, fire, buy, sell, or hold.</span></li>
+            <li><span class="x">&times;</span><span><b>Not a decision-maker.</b> Votes happen where they should &mdash; in the fund&rsquo;s posted public meetings.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section id="trust">
+      <div class="shell">
+        <div class="sec-head reveal">
+          <p class="sec-num">04 &mdash; Why you can trust it</p>
+          <h2>A trusted binder, turned into software.</h2>
+          <p>Careful, durable, and built to be checked &mdash; because a board&rsquo;s standing rests on being able to show its work.</p>
+        </div>
+        <div class="tenets stagger">
+          <div class="tenet"><div class="n">01</div><h4>A source under every claim</h4><p>Every number carries the document, page, and line it came from. Missing data is shown honestly, never papered over.</p></div>
+          <div class="tenet"><div class="n">02</div><h4>Code, not guesswork</h4><p>Figures are extracted by deterministic code an auditor can re-run &mdash; not inferred by a model that might drift between readings.</p></div>
+          <div class="tenet"><div class="n">03</div><h4>Member data stays out</h4><p>Personal records are refused before they&rsquo;re read. Only source-linked citations are kept, and every one is re-screened.</p></div>
+          <div class="tenet"><div class="n">04</div><h4>Built toward SOC 2</h4><p>A default-deny posture and an append-only audit trail today; independent SOC 2 assurance is on the roadmap, not a badge we claim.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section id="audience">
+      <div class="shell aud">
+        <div class="sec-head reveal" style="margin-bottom:0">
+          <p class="sec-num">05 &mdash; Who it&rsquo;s for</p>
+          <h2>For the people who answer for a fund they don&rsquo;t run full-time.</h2>
+        </div>
+        <ul class="aud__list reveal">
+          <li><b>i</b> Volunteer and part-time trustees of public retirement funds</li>
+          <li><b>ii</b> Board secretaries and the administrators who keep the record</li>
+          <li><b>iii</b> Audit committees and the auditors who review the fund</li>
+          <li><b>iv</b> Boards of pensions, foundations, endowments, and nonprofits</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section id="early-access">
+      <div class="shell cta reveal">
+        <h2>See what your own fund <em>answers for.</em></h2>
+        <p>FiduciaryOS is in development, forming its first pilot cohort. Join the early-access list to help shape a register built for the board that reads on nights and weekends &mdash; and be first in when the cohort opens.</p>
+        <a class="btn btn--primary" href="mailto:admin@simpli-fi-money.com?subject=FiduciaryOS%20early%20access">Get early access <span class="btn__ar" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell foot">
+      <a class="home" href="/">&larr; Part of Simpli-FI Money</a>
+      <p class="foot__note">FiduciaryOS is a product of <a href="/">Simpli-FI Money</a>, a venture of Simpli-FI OS. In active development and not yet generally available. The fund, figures, and findings shown here are synthetic; only the statutory citations are real. FiduciaryOS is informational only &mdash; it is not investment, legal, tax, actuarial, or audit advice, it does not rate or recommend, and SOC 2 Type II is a roadmap target, not a current certification.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement;
+      var els=[].slice.call(document.querySelectorAll(".reveal, .stagger"));
+      function showAll(){els.forEach(function(e){e.classList.add("in")})}
+      if(!root.classList.contains("f-motion")){showAll();return;}
+      try{
+        var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px",threshold:.12});
+        els.forEach(function(e){io.observe(e)});
+      }catch(e){showAll()}
+      window.addEventListener("load",function(){setTimeout(showAll,4000)});
+    })();
+  </script>
+</body>
+</html>

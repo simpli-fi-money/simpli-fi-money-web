@@ -1,0 +1,15 @@
+# simpli-fi-money.com
+#
+# The directory is served but NOT open to crawlers. Every fund record it renders
+# still carries garrison_review_status: pending_human_review, and publication is
+# not reversible — engines and AI assistants cache what they ingest.
+#
+# When the human review clears, remove the /directory/ Disallow AND flip the
+# per-page robots meta by rebuilding with:  python3 directory/build.py --state TX --index --require-cleared
+# Both must change together. One without the other is a contradictory signal.
+
+User-agent: *
+Allow: /
+Disallow: /directory/
+
+Sitemap: https://simpli-fi-money.com/sitemap.xml

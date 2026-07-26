@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Indexable surfaces only. The /directory/ tree is deliberately absent:
+     its records are pending_human_review and it is Disallowed in robots.txt.
+     A sitemap listing noindex pages is a contradictory signal to crawlers. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://simpli-fi-money.com/</loc><lastmod>2026-07-25</lastmod><priority>1.0</priority></url>
+  <url><loc>https://simpli-fi-money.com/products/mandate-desk/</loc><lastmod>2026-07-25</lastmod><priority>0.9</priority></url>
+  <url><loc>https://simpli-fi-money.com/products/fiduciaryos/</loc><lastmod>2026-07-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simpli-fi-money.com/products/pensionos/</loc><lastmod>2026-07-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://simpli-fi-money.com/products/admin/</loc><lastmod>2026-07-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://simpli-fi-money.com/products/pay/</loc><lastmod>2026-07-25</lastmod><priority>0.7</priority></url>
+</urlset>
